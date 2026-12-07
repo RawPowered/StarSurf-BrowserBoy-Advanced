@@ -1,9 +1,10 @@
 import * as T from '../../vendor/three.module.min.js';
 import {CELL,segmentSphere,rng} from '../engine/core.js';
+import {glowSprite} from '../rendering/lighting.js';
 import {CLASSES,MAX_ENEMIES,MAX_NEUTRALS,MAX_HOSTILE_SHOTS,MAX_PICKUPS,createVitals,applyDamage,tickVitals,threatLimit,selectWave} from './rules.js';
 const FORWARD=new T.Vector3(0,0,-1),UP=new T.Vector3(0,1,0),ZERO=new T.Vector3();
 export class Arena {
- constructor(scene,world,ship,onSound,fleet){
+ constructor(scene,world,ship,onSound,fleet,texture){
   this.scene=scene;this.world=world;this.onSound=onSound;this.vitals=createVitals();this.stats={magnet:210};this.time=0;this.waveTimer=3;this.wave=0;this.kills=0;this.collected=0;this.damageEvents=0;this.uid=0;this.random=rng(91437);this.enemies=[];this.neutrals=[];this.bolts=[];this.pickups=[];this.tmp=new T.Vector3();this.tmp2=new T.Vector3();this.dir=new T.Vector3();this.side=new T.Vector3();this.look=new T.Matrix4();this.targetQ=new T.Quaternion();this.cameraVec=new T.Vector3();this.aimVec=new T.Vector3();this.neutralTimer=0;
   const shellGeo=new T.SphereGeometry(1,18,12),shieldMat=new T.MeshBasicMaterial({color:0x65deff,transparent:true,opacity:.25,wireframe:true,depthWrite:false,blending:T.AdditiveBlending});
   const markerGeo=new T.SphereGeometry(.52,8,6),wingGeo=new T.BoxGeometry(1.2,.22,2.8);
@@ -12,15 +13,15 @@ export class Arena {
   const lights=palettes.map(color=>new T.MeshBasicMaterial({color}));
   const base=ship.root.children[0];
   const make=(neutral,i)=>{const root=new T.Group(),hulls=(neutral?[fleet?.[3]??base]:[fleet?.[0]??base,fleet?.[1]??base,fleet?.[2]??base]).map(model=>model.clone(true));for(const h of hulls)root.add(h);const category=neutral?3:0;
-   const recolor=k=>{hulls.forEach((h,j)=>h.visible=neutral||j===k);for(const wing of wings){wing.material=armor[k];}beacon.material=lights[k];};
+   const recolor=k=>{hulls.forEach((h,j)=>h.visible=neutral||j===k);for(const wing of wings){wing.material=armor[k];}beacon.material=lights[k];if(glow)glow.material.color.setHex(palettes[k]);};
    const wings=[];for(const x of [-2.0,2.0]){const w=new T.Mesh(wingGeo,armor[category]);w.position.set(x,-.2,.4);w.rotation.z=x<0?-.28:.28;root.add(w);wings.push(w);}
-   const beacon=new T.Mesh(markerGeo,lights[category]);beacon.position.set(0,.5,3.2);root.add(beacon);
+   const beacon=new T.Mesh(markerGeo,lights[category]);beacon.position.set(0,.5,3.2);root.add(beacon);const glow=texture?glowSprite(texture,palettes[category],3.1,.65):null;if(glow){glow.position.set(0,.15,3.6);root.add(glow);}
    const shield=new T.Mesh(shellGeo,shieldMat);shield.scale.setScalar(4.8);shield.visible=false;root.add(shield);recolor(category);root.visible=false;scene.add(root);
    return {root,hulls,wings,beacon,shield,recolor,neutral,active:false,p:new T.Vector3(),prev:new T.Vector3(),q:new T.Quaternion(),prevQ:new T.Quaternion(),velocity:new T.Vector3(),hp:0,kind:0,uid:0,cd:0,flash:0,phase:i*1.9,grace:0};};
   for(let i=0;i<MAX_ENEMIES;i++)this.enemies.push(make(false,i));
   for(let i=0;i<MAX_NEUTRALS;i++)this.neutrals.push(make(true,i));
-  const boltGeo=new T.CylinderGeometry(.5,.5,12,8),boltMat=new T.MeshBasicMaterial({color:0xff553c});for(let i=0;i<MAX_HOSTILE_SHOTS;i++){const mesh=new T.Mesh(boltGeo,boltMat);mesh.visible=false;scene.add(mesh);this.bolts.push({mesh,p:new T.Vector3(),prev:new T.Vector3(),v:new T.Vector3(),life:0,damage:0});}
-  const pickGeo=new T.OctahedronGeometry(2.4),pickMat=new T.MeshBasicMaterial({color:0xffd36a});for(let i=0;i<MAX_PICKUPS;i++){const mesh=new T.Mesh(pickGeo,pickMat);mesh.visible=false;scene.add(mesh);this.pickups.push({mesh,p:new T.Vector3(),life:0,value:0});}
+  const boltGeo=new T.CylinderGeometry(.42,.42,12,8),boltMat=new T.MeshBasicMaterial({color:0xff9471,toneMapped:false}),boltHalo=new T.CylinderGeometry(.9,.9,15,8),boltGlow=new T.MeshBasicMaterial({color:0xff3e22,transparent:true,opacity:.27,depthWrite:false,toneMapped:false,blending:T.AdditiveBlending});for(let i=0;i<MAX_HOSTILE_SHOTS;i++){const mesh=new T.Mesh(boltGeo,boltMat);mesh.add(new T.Mesh(boltHalo,boltGlow));mesh.visible=false;scene.add(mesh);this.bolts.push({mesh,p:new T.Vector3(),prev:new T.Vector3(),v:new T.Vector3(),life:0,damage:0});}
+  const pickGeo=new T.OctahedronGeometry(2.4),pickMat=new T.MeshBasicMaterial({color:0xffd36a,toneMapped:false});for(let i=0;i<MAX_PICKUPS;i++){const mesh=new T.Mesh(pickGeo,pickMat);if(texture)mesh.add(glowSprite(texture,0xffbd4e,9,.43));mesh.visible=false;scene.add(mesh);this.pickups.push({mesh,p:new T.Vector3(),life:0,value:0});}
   this.playerShield=new T.Mesh(shellGeo,shieldMat);this.playerShield.scale.setScalar(5.6);this.playerShield.visible=false;scene.add(this.playerShield);
  }
  get count(){return this.enemies.reduce((n,e)=>n+Number(e.active),0);}
