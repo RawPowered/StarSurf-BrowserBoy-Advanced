@@ -4,7 +4,7 @@
 
 A standalone, lighthearted 3D arcade space shooter for browsers and browser extensions. Fly through apparently endless space, destroy asteroids, battle enemies and swarms, earn credits, and upgrade your ship. No missions, lengthy introductions, complex NPCs, or account required.
 
-**Status:** v0.0.4 First Contact (development preview). Source is ready for build and review; see CI and manual test gates before calling it qualified.
+**Status:** v0.0.5 Starship Garage (development preview). Source is ready for build and review; see CI and manual test gates before calling it qualified.
 
 ## Project contract
 
@@ -39,7 +39,7 @@ The repository is named `StarSurf-BrowserBoy-Advanced`; the working product name
 
 ## Next milestone
 
-[First Contact](docs/FIRST-CONTACT.md) adds raiders, interceptors, swarms, neutral traffic, incoming fire, shields/hull, homing missiles, credit pickups, threat radar and restart. Permanent upgrades and extended memory qualification remain pending.
+[Starship Garage](docs/STARSHIP-GARAGE.md) adds a persistent local credit bank, personal best, seven upgrade paths, controller garage, distinct licensed fleet geometry and richer explosions. Extended real-device qualification remains pending.
 
 ## Run the candidate
 

@@ -1,4 +1,4 @@
-name: First Contact checks
+name: Starship Garage checks
 on:
   push:
     branches: [main, 'feat/**']
@@ -27,12 +27,12 @@ jobs:
       - name: Package development builds
         run: |
           cd dist/extension
-          zip -q -r ../StarSurf-BrowserBoy-Advance-0.0.4-extension.zip .
+          zip -q -r ../StarSurf-BrowserBoy-Advance-0.0.5-extension.zip .
           cd ../web
-          zip -q -r ../StarSurf-BrowserBoy-Advance-0.0.4-web.zip .
+          zip -q -r ../StarSurf-BrowserBoy-Advance-0.0.5-web.zip .
       - uses: actions/upload-artifact@v4
         with:
-          name: StarSurf-First-Contact-0.0.4
+          name: StarSurf-Starship-Garage-0.0.5
           path: dist/*.zip
           if-no-files-found: error
           retention-days: 14
