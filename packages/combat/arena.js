@@ -1,7 +1,7 @@
 import * as T from '../../vendor/three.module.min.js';
 import {CELL,segmentSphere,rng} from '../engine/core.js';
 import {CLASSES,MAX_ENEMIES,MAX_NEUTRALS,MAX_HOSTILE_SHOTS,MAX_PICKUPS,createVitals,applyDamage,tickVitals,threatLimit,selectWave} from './rules.js';
-const FORWARD=new T.Vector3(0,0,-1),UP=new T.Vector3(0,1,0);
+const FORWARD=new T.Vector3(0,0,-1),UP=new T.Vector3(0,1,0),ZERO=new T.Vector3();
 export class Arena {
  constructor(scene,world,ship,onSound){
   this.scene=scene;this.world=world;this.onSound=onSound;this.vitals=createVitals();this.time=0;this.waveTimer=3;this.wave=0;this.kills=0;this.collected=0;this.damageEvents=0;this.uid=0;this.random=rng(91437);this.enemies=[];this.neutrals=[];this.bolts=[];this.pickups=[];this.tmp=new T.Vector3();this.tmp2=new T.Vector3();this.dir=new T.Vector3();this.side=new T.Vector3();this.look=new T.Matrix4();this.targetQ=new T.Quaternion();this.cameraVec=new T.Vector3();this.aimVec=new T.Vector3();this.neutralTimer=0;
@@ -41,7 +41,7 @@ export class Arena {
   this.neutralTimer-=dt;if(this.neutralTimer<=0){this.neutralTimer=13;if(this.neutralCount<2)this.spawnNear(0,pos,q,true);}
   for(const list of [this.enemies,this.neutrals])for(const e of list){if(!e.active)continue;e.prev.copy(e.p);e.prevQ.copy(e.q);e.flash=Math.max(0,e.flash-dt);e.grace=Math.max(0,e.grace-dt);e.shield.visible=e.flash>0;this.dir.copy(pos).sub(e.p);const d=this.dir.length();if(d>2400||!this.clearPosition(e.p,10)){this.despawn(e);continue;}this.dir.normalize();const c=CLASSES[e.kind]??CLASSES[0];if(e.neutral){this.tmp.set(Math.cos(e.phase),.08,Math.sin(e.phase));}else{this.side.crossVectors(this.dir,UP);if(this.side.lengthSq()<.001)this.side.set(1,0,0);else this.side.normalize();const seek=d>230?1:d<100?-.65:.18;this.tmp.copy(this.dir).multiplyScalar(seek).addScaledVector(this.side,(d>350?.12:.85)*Math.sin(e.phase+this.time*.32));this.tmp.y+=Math.sin(e.phase+this.time*.65)*.19;this.tmp.normalize();}
    this.tmp.multiplyScalar(e.neutral?75:c.speed);e.velocity.lerp(this.tmp,1-Math.exp(-(e.neutral?1.5:c.turn)*dt));e.p.addScaledVector(e.velocity,dt);
-   if(e.velocity.lengthSq()>.01){this.look.lookAt(new T.Vector3(0,0,0),this.tmp2.copy(e.velocity),UP);this.targetQ.setFromRotationMatrix(this.look);e.q.slerp(this.targetQ,1-Math.exp(-5*dt));}
+   if(e.velocity.lengthSq()>.01){this.look.lookAt(ZERO,this.tmp2.copy(e.velocity),UP);this.targetQ.setFromRotationMatrix(this.look);e.q.slerp(this.targetQ,1-Math.exp(-5*dt));}
    if(!e.neutral){e.cd-=dt;if(e.cd<=0&&e.grace<=0&&d<760&&d>45){if(this.hostileFire(e,pos))e.cd=c.delay+this.random()*.9;}}
   }
   for(const b of this.bolts){if(b.life<=0)continue;b.prev.copy(b.p);b.p.addScaledVector(b.v,dt);b.life-=dt;let impact=segmentSphere(b.prev.x,b.prev.y,b.prev.z,b.p.x,b.p.y,b.p.z,pos.x,pos.y,pos.z,6.5),blocked=false;for(const planet of this.world.planets){if(!planet.descriptor)continue;const c=planet.root.position,t=segmentSphere(b.prev.x,b.prev.y,b.prev.z,b.p.x,b.p.y,b.p.z,c.x,c.y,c.z,planet.descriptor.r);if(t!==null&&(impact===null||t<=impact)){blocked=true;break;}}if(impact!==null&&!blocked){this.damage(b.damage);b.life=0;}else if(blocked)b.life=0;b.mesh.visible=b.life>0;}
