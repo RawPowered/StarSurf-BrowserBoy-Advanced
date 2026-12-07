@@ -12,3 +12,8 @@ export function rockDescriptors(cell){const r=rng(sectorSeed(...cell,414));retur
 export function flightSpeed(speed,throttle,boost,charge,dt){const active=boost&&charge>.025;const target=active?420:throttle<0?0:throttle>0?210:85;return {speed:approach(speed,target,(active?180:throttle<0?200:80)*dt),charge:clamp(charge+(active?-.22:.13)*dt,0,1),boosting:active};}
 export function deadzone(v,d=.17){return Math.abs(v)<=d?0:Math.sign(v)*(Math.abs(v)-d)/(1-d);}
 export class FixedClock{constructor(step=1/60,maxSteps=5){this.step=step;this.maxSteps=maxSteps;this.acc=0;this.dropped=0;}reset(){this.acc=0;}advance(elapsed,fn){this.acc+=clamp(elapsed,0,.15);let n=0;while(this.acc>=this.step&&n<this.maxSteps){fn(this.step);this.acc-=this.step;n++;}if(this.acc>=this.step){this.dropped+=Math.floor(this.acc/this.step);this.acc%=this.step;}return n;}}
+
+export const damp=(current,target,rate,dt)=>current+(target-current)*(1-Math.exp(-rate*dt));
+export const renderAlpha=clock=>clamp(clock.acc/clock.step,0,1);
+// Segment/sphere entry time, normalized to [0,1], or null. Handles an inside start.
+export function segmentSphere(ax,ay,az,bx,by,bz,cx,cy,cz,r){const dx=bx-ax,dy=by-ay,dz=bz-az,ox=ax-cx,oy=ay-cy,oz=az-cz;const c=ox*ox+oy*oy+oz*oz-r*r;if(c<=0)return 0;const a=dx*dx+dy*dy+dz*dz;if(a<1e-12)return null;const b=ox*dx+oy*dy+oz*dz,disc=b*b-a*c;if(disc<0)return null;const t=(-b-Math.sqrt(disc))/a;return t>=0&&t<=1?t:null;}
