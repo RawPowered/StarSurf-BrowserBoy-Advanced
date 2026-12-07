@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "StarSurf BrowserBoy Advance",
-  "version": "0.0.2",
-  "description": "Instant arcade starship flight. First Flight development preview.",
+  "version": "0.0.3",
+  "description": "Instant arcade starship flight. Flight & Fire development preview.",
   "chrome_url_overrides": {
     "newtab": "index.html"
   },

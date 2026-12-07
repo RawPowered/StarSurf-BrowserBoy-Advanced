@@ -4,7 +4,7 @@
 
 A standalone, lighthearted 3D arcade space shooter for browsers and browser extensions. Fly through apparently endless space, destroy asteroids, battle enemies and swarms, earn credits, and upgrade your ship. No missions, lengthy introductions, complex NPCs, or account required.
 
-**Status:** v0.0.2 First Flight implementation candidate. Source is ready for build and review; see CI and manual test gates before calling it qualified.
+**Status:** v0.0.3 Flight & Fire (First Contact preview). Source is ready for build and review; see CI and manual test gates before calling it qualified.
 
 ## Project contract
 
@@ -39,7 +39,7 @@ The repository is named `StarSurf-BrowserBoy-Advanced`; the working product name
 
 ## Next milestone
 
-Complete First Flight validation, including actual Chrome/Edge and controller tests, then advance to v0.0.3 — First Contact. Combat, credits and upgrades are not yet implemented.
+[Flight & Fire preview](docs/FLIGHT-AND-FIRE.md) adds interpolated flight, weapons, destructible asteroids, session score/credits and standard controller menu actions. Enemy NPCs, shields/damage, permanent upgrades and long-run memory qualification remain pending.
 
 ## Run the candidate
 
