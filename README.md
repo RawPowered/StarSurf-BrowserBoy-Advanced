@@ -4,7 +4,7 @@
 
 A standalone, lighthearted 3D arcade space shooter for browsers and browser extensions. Fly through apparently endless space, destroy asteroids, battle enemies and swarms, earn credits, and upgrade your ship. No missions, lengthy introductions, complex NPCs, or account required.
 
-**Status:** Planning / pre-production (v0.0.1 planning baseline). No playable build yet.
+**Status:** v0.0.2 First Flight implementation candidate. Source is ready for build and review; see CI and manual test gates before calling it qualified.
 
 ## Project contract
 
@@ -31,7 +31,7 @@ A standalone, lighthearted 3D arcade space shooter for browsers and browser exte
 
 ## Technology direction
 
-TypeScript, Three.js, Vite, glTF/GLB, Web Audio and Gamepad API. WebGL 2 baseline and Chrome/Edge Manifest V3 are proposed initial targets. Final dependency versions and browser compatibility must be verified during implementation. No dependencies or third-party assets have been imported yet.
+First Flight uses pinned Three.js r180, native ES modules, a minimal Node build, glTF/GLB, Web Audio and Gamepad API. WebGL 2 and Chrome/Edge Manifest V3 are baseline targets. The provisional TypeScript/Vite plan is deferred for this dependency-minimal slice; see [First Flight implementation and install guide](docs/FIRST-FLIGHT.md). The included Kenney racer is CC0; see notices.
 
 ## Naming and licensing
 
@@ -39,4 +39,16 @@ The repository is named `StarSurf-BrowserBoy-Advanced`; the working product name
 
 ## Next milestone
 
-v0.0.2 — First Flight: one controllable starship, visually appealing space, a chase camera, keyboard/controller support, locally bundled assets, a runnable web build and a loadable browser extension. See the roadmap for acceptance criteria.
+Complete First Flight validation, including actual Chrome/Edge and controller tests, then advance to v0.0.3 — First Contact. Combat, credits and upgrades are not yet implemented.
+
+## Run the candidate
+
+```sh
+npm ci
+npm run check
+npm test
+npm run build
+npm start
+```
+
+Open http://127.0.0.1:4173, or load `dist/extension` as an unpacked extension in Chrome/Edge developer mode. See [First Flight](docs/FIRST-FLIGHT.md) for controls, limitations and verification.
