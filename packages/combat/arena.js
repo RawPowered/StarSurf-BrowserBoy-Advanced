@@ -3,20 +3,20 @@ import {CELL,segmentSphere,rng} from '../engine/core.js';
 import {CLASSES,MAX_ENEMIES,MAX_NEUTRALS,MAX_HOSTILE_SHOTS,MAX_PICKUPS,createVitals,applyDamage,tickVitals,threatLimit,selectWave} from './rules.js';
 const FORWARD=new T.Vector3(0,0,-1),UP=new T.Vector3(0,1,0),ZERO=new T.Vector3();
 export class Arena {
- constructor(scene,world,ship,onSound){
-  this.scene=scene;this.world=world;this.onSound=onSound;this.vitals=createVitals();this.time=0;this.waveTimer=3;this.wave=0;this.kills=0;this.collected=0;this.damageEvents=0;this.uid=0;this.random=rng(91437);this.enemies=[];this.neutrals=[];this.bolts=[];this.pickups=[];this.tmp=new T.Vector3();this.tmp2=new T.Vector3();this.dir=new T.Vector3();this.side=new T.Vector3();this.look=new T.Matrix4();this.targetQ=new T.Quaternion();this.cameraVec=new T.Vector3();this.aimVec=new T.Vector3();this.neutralTimer=0;
+ constructor(scene,world,ship,onSound,fleet){
+  this.scene=scene;this.world=world;this.onSound=onSound;this.vitals=createVitals();this.stats={magnet:210};this.time=0;this.waveTimer=3;this.wave=0;this.kills=0;this.collected=0;this.damageEvents=0;this.uid=0;this.random=rng(91437);this.enemies=[];this.neutrals=[];this.bolts=[];this.pickups=[];this.tmp=new T.Vector3();this.tmp2=new T.Vector3();this.dir=new T.Vector3();this.side=new T.Vector3();this.look=new T.Matrix4();this.targetQ=new T.Quaternion();this.cameraVec=new T.Vector3();this.aimVec=new T.Vector3();this.neutralTimer=0;
   const shellGeo=new T.SphereGeometry(1,18,12),shieldMat=new T.MeshBasicMaterial({color:0x65deff,transparent:true,opacity:.25,wireframe:true,depthWrite:false,blending:T.AdditiveBlending});
   const markerGeo=new T.SphereGeometry(.52,8,6),wingGeo=new T.BoxGeometry(1.2,.22,2.8);
   const palettes=[...CLASSES.map(c=>c.color),0x74d8ac];
   const armor=palettes.map(color=>new T.MeshStandardMaterial({color,metalness:.48,roughness:.4,emissive:color,emissiveIntensity:.10}));
   const lights=palettes.map(color=>new T.MeshBasicMaterial({color}));
   const base=ship.root.children[0];
-  const make=(neutral,i)=>{const root=new T.Group(),hull=base.clone(true);root.add(hull);const category=neutral?3:0;
-   const recolor=k=>{hull.traverse(o=>{if(o.isMesh)o.material=Array.isArray(o.material)?o.material.map(()=>armor[k]):armor[k];});for(const wing of wings){wing.material=armor[k];}beacon.material=lights[k];};
+  const make=(neutral,i)=>{const root=new T.Group(),hulls=(neutral?[fleet?.[3]??base]:[fleet?.[0]??base,fleet?.[1]??base,fleet?.[2]??base]).map(model=>model.clone(true));for(const h of hulls)root.add(h);const category=neutral?3:0;
+   const recolor=k=>{hulls.forEach((h,j)=>h.visible=neutral||j===k);for(const wing of wings){wing.material=armor[k];}beacon.material=lights[k];};
    const wings=[];for(const x of [-2.0,2.0]){const w=new T.Mesh(wingGeo,armor[category]);w.position.set(x,-.2,.4);w.rotation.z=x<0?-.28:.28;root.add(w);wings.push(w);}
    const beacon=new T.Mesh(markerGeo,lights[category]);beacon.position.set(0,.5,3.2);root.add(beacon);
    const shield=new T.Mesh(shellGeo,shieldMat);shield.scale.setScalar(4.8);shield.visible=false;root.add(shield);recolor(category);root.visible=false;scene.add(root);
-   return {root,hull,wings,beacon,shield,recolor,neutral,active:false,p:new T.Vector3(),prev:new T.Vector3(),q:new T.Quaternion(),prevQ:new T.Quaternion(),velocity:new T.Vector3(),hp:0,kind:0,uid:0,cd:0,flash:0,phase:i*1.9,grace:0};};
+   return {root,hulls,wings,beacon,shield,recolor,neutral,active:false,p:new T.Vector3(),prev:new T.Vector3(),q:new T.Quaternion(),prevQ:new T.Quaternion(),velocity:new T.Vector3(),hp:0,kind:0,uid:0,cd:0,flash:0,phase:i*1.9,grace:0};};
   for(let i=0;i<MAX_ENEMIES;i++)this.enemies.push(make(false,i));
   for(let i=0;i<MAX_NEUTRALS;i++)this.neutrals.push(make(true,i));
   const boltGeo=new T.CylinderGeometry(.5,.5,12,8),boltMat=new T.MeshBasicMaterial({color:0xff553c});for(let i=0;i<MAX_HOSTILE_SHOTS;i++){const mesh=new T.Mesh(boltGeo,boltMat);mesh.visible=false;scene.add(mesh);this.bolts.push({mesh,p:new T.Vector3(),prev:new T.Vector3(),v:new T.Vector3(),life:0,damage:0});}
@@ -45,7 +45,7 @@ export class Arena {
    if(!e.neutral){e.cd-=dt;if(e.cd<=0&&e.grace<=0&&d<760&&d>45){if(this.hostileFire(e,pos))e.cd=c.delay+this.random()*.9;}}
   }
   for(const b of this.bolts){if(b.life<=0)continue;b.prev.copy(b.p);b.p.addScaledVector(b.v,dt);b.life-=dt;let impact=segmentSphere(b.prev.x,b.prev.y,b.prev.z,b.p.x,b.p.y,b.p.z,pos.x,pos.y,pos.z,6.5),blocked=false;for(const planet of this.world.planets){if(!planet.descriptor)continue;const c=planet.root.position,t=segmentSphere(b.prev.x,b.prev.y,b.prev.z,b.p.x,b.p.y,b.p.z,c.x,c.y,c.z,planet.descriptor.r);if(t!==null&&(impact===null||t<=impact)){blocked=true;break;}}if(impact!==null&&!blocked){this.damage(b.damage);b.life=0;}else if(blocked)b.life=0;b.mesh.visible=b.life>0;}
-  for(const p of this.pickups){if(p.life<=0)continue;p.life=Math.max(0,p.life-dt);if(p.life===0){p.mesh.visible=false;continue;}this.tmp.copy(pos).sub(p.p);const d=this.tmp.length();if(d<210)p.p.addScaledVector(this.tmp.normalize(),Math.min(d,(110+(210-d)*2.5)*dt));if(p.p.distanceToSquared(pos)<16**2){weapons.credits+=p.value;this.collected+=p.value;p.life=0;p.mesh.visible=false;this.onSound?.('pickup');}else{p.mesh.position.copy(p.p);p.mesh.rotation.y+=dt*2.3;p.mesh.rotation.x+=dt*.9;}}
+  for(const p of this.pickups){if(p.life<=0)continue;p.life=Math.max(0,p.life-dt);if(p.life===0){p.mesh.visible=false;continue;}this.tmp.copy(pos).sub(p.p);const d=this.tmp.length();const range=this.stats.magnet;if(d<range)p.p.addScaledVector(this.tmp.normalize(),Math.min(d,(110+(range-d)*2.5)*dt));if(p.p.distanceToSquared(pos)<16**2){weapons.credits+=p.value;this.collected+=p.value;p.life=0;p.mesh.visible=false;this.onSound?.('pickup');}else{p.mesh.position.copy(p.p);p.mesh.rotation.y+=dt*2.3;p.mesh.rotation.x+=dt*.9;}}
  }
  render(alpha,pos){for(const list of [this.enemies,this.neutrals])for(const e of list)if(e.active){e.root.position.lerpVectors(e.prev,e.p,alpha);e.root.quaternion.copy(e.prevQ).slerp(e.q,alpha);}for(const b of this.bolts)if(b.life>0)b.mesh.position.lerpVectors(b.prev,b.p,alpha);this.playerShield.position.copy(pos);this.playerShield.visible=this.vitals.flash>0&&this.vitals.shield>0;}
  rebase(shift){const x=shift[0]*CELL,y=shift[1]*CELL,z=shift[2]*CELL;for(const list of [this.enemies,this.neutrals])for(const e of list)if(e.active){e.p.x-=x;e.p.y-=y;e.p.z-=z;e.prev.x-=x;e.prev.y-=y;e.prev.z-=z;}for(const b of this.bolts)if(b.life>0){b.p.x-=x;b.p.y-=y;b.p.z-=z;b.prev.x-=x;b.prev.y-=y;b.prev.z-=z;}for(const p of this.pickups)if(p.life>0){p.p.x-=x;p.p.y-=y;p.p.z-=z;p.mesh.position.copy(p.p);}}

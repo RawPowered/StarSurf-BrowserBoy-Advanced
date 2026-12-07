@@ -4,3 +4,5 @@
 - Kenney Space Kit craft-racer, CC0-1.0. https://kenney.nl/assets/space-kit — https://creativecommons.org/publicdomain/zero/1.0/ — GLB conversion from https://github.com/Hidencod/tge-assets/tree/e5bd31ec8b339b25d66dd5816a21dd517bd1ae87. See assets/manifests/craft-racer.json. The source model is unchanged; runtime material and geometry additions are original. Visual validation remains pending.
 
 Procedural planet, starfield, thruster, rock, launcher and audio code is original project work. Project code license remains an owner decision; public visibility alone is not a redistribution grant.
+
+- Kenney Space Kit additional CC0-1.0 craft-speedera, craft-speederb and craft-cargoa, from the same pinned mirror revision. Exact blob hashes and sources in assets/manifests. No source bytes modified. Runtime materials and normalization are original project work.
