@@ -26,6 +26,8 @@ jobs:
         run: npm run smoke
       - name: Render deterministic gameplay preview
         run: npm run visual
+      - name: Verify visible gameplay pixels
+        run: python3 tools/check-frame.py dist/preview/gameplay.png
       - name: Capture visual review evidence
         run: |
           python3 - <<'PY'
