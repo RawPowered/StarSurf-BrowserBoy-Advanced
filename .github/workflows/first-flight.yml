@@ -26,16 +26,16 @@ jobs:
         run: npm run smoke
       - name: Render deterministic gameplay preview
         run: npm run visual
-      - name: Verify visible gameplay pixels
-        run: python3 tools/check-frame.py dist/preview/gameplay.png
       - name: Capture visual review evidence
         run: |
           python3 - <<'PY'
           import base64
-          with open('dist/preview/gameplay.png','rb') as f:
+          with open('dist/preview/scene.png','rb') as f:
               s=base64.b64encode(f.read()).decode('ascii')
           for i in range(0,len(s),3000): print('VISUAL_PNG_CHUNK '+s[i:i+3000])
           PY
+      - name: Verify visible gameplay pixels
+        run: python3 tools/check-frame.py dist/preview/scene.png
       - name: Package development builds
         run: |
           cd dist/extension
@@ -48,5 +48,6 @@ jobs:
           path: |
             dist/*.zip
             dist/preview/gameplay.png
+            dist/preview/scene.png
           if-no-files-found: error
           retention-days: 14
