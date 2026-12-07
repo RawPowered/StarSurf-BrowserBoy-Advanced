@@ -29,13 +29,10 @@ jobs:
       - name: Capture visual review evidence
         run: |
           python3 - <<'PY'
-          from PIL import Image
-          import base64, io
-          im=Image.open('dist/preview/gameplay.png').convert('RGB')
-          im.thumbnail((960,540))
-          buf=io.BytesIO(); im.save(buf,format='JPEG',quality=78)
-          s=base64.b64encode(buf.getvalue()).decode('ascii')
-          for i in range(0,len(s),3000): print('VISUAL_JPEG_CHUNK '+s[i:i+3000])
+          import base64
+          with open('dist/preview/gameplay.png','rb') as f:
+              s=base64.b64encode(f.read()).decode('ascii')
+          for i in range(0,len(s),3000): print('VISUAL_PNG_CHUNK '+s[i:i+3000])
           PY
       - name: Package development builds
         run: |
