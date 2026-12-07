@@ -4,7 +4,7 @@
 
 A standalone, lighthearted 3D arcade space shooter for browsers and browser extensions. Fly through apparently endless space, destroy asteroids, battle enemies and swarms, earn credits, and upgrade your ship. No missions, lengthy introductions, complex NPCs, or account required.
 
-**Status:** v0.0.6 Visual Overdrive (development preview). Source is ready for build and review; see CI and manual test gates before calling it qualified.
+**Status:** v0.0.7 Strike Forge (development preview). Source is ready for build and review; see CI and manual test gates before calling it qualified.
 
 ## Project contract
 
@@ -39,7 +39,7 @@ The repository is named `StarSurf-BrowserBoy-Advanced`; the working product name
 
 ## Next milestone
 
-[Visual Overdrive](docs/VISUAL-OVERDRIVE.md) upgrades the procedural graphics pipeline, environment lighting, planets, stars, hull details, combat effects, and regenerating asteroid field while retaining Starship Garage progression. Extended real-device qualification remains pending.
+[Strike Forge](docs/STRIKE-FORGE.md) introduces five authored spacecraft silhouettes, material-batched hard-surface details, layered impact and destruction shaders, and precomputed bounded asteroid fracture. Garage progression and existing controls remain intact. Extended real-device qualification remains pending.
 
 ## Run the candidate
 
