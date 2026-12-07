@@ -1,0 +1,18 @@
+{
+  "id": "kenney-space-kit-craft-racer",
+  "author": "Kenney",
+  "source_url": "https://kenney.nl/assets/space-kit",
+  "mirror_url": "https://github.com/Hidencod/tge-assets/blob/e5bd31ec8b339b25d66dd5816a21dd517bd1ae87/packs/space-kit/craft-racer.glb",
+  "upstream_revision": "e5bd31ec8b339b25d66dd5816a21dd517bd1ae87",
+  "git_blob_sha1": "00848abb651f99b1a2e8bfaf90f577978a322e95",
+  "source_size_bytes": 19236,
+  "license_spdx": "CC0-1.0",
+  "license_evidence": "https://kenney.nl/assets/space-kit",
+  "attribution": "Kenney Space Kit; GLB conversion from Hidencod/tge-assets",
+  "modifications": "Runtime centering, scaling, replacement materials and thruster geometry; source GLB unchanged",
+  "output_paths": [
+    "assets/optimized/craft-racer.glb"
+  ],
+  "review_status": "license and GLB header reviewed; visual and performance qualification pending",
+  "review_date": "2026-12-07"
+}
