@@ -34,7 +34,7 @@ export function rockDescriptors(cell){
  }
  return out;
 }
-export function flightSpeed(speed,throttle,boost,charge,dt,multiplier=1){const active=boost&&charge>.025;const t=clamp(Number(throttle)||0,-1,1);const target=(active?420:t<0?85*(1+t):85+125*t)*multiplier;return {speed:approach(speed,target,(active?190:t<0?240:105)*dt),charge:clamp(charge+(active?-.22:.13)*dt,0,1),boosting:active};}
+export function flightSpeed(speed,throttle,boost,charge,dt,multiplier=1,boostDrain=1,boostRecharge=1){const active=boost&&charge>.025;const t=clamp(Number(throttle)||0,-1,1);const target=(active?420:t<0?85*(1+t):85+125*t)*multiplier;return {speed:approach(speed,target,(active?190:t<0?240:105)*dt),charge:clamp(charge+(active?-.22*boostDrain:.13*boostRecharge)*dt,0,1),boosting:active};}
 export function deadzone(v,d=.17){return Math.abs(v)<=d?0:Math.sign(v)*(Math.abs(v)-d)/(1-d);}
 export class FixedClock{constructor(step=1/60,maxSteps=5){this.step=step;this.maxSteps=maxSteps;this.acc=0;this.dropped=0;}reset(){this.acc=0;}advance(elapsed,fn){this.acc+=clamp(elapsed,0,.15);let n=0;while(this.acc>=this.step&&n<this.maxSteps){fn(this.step);this.acc-=this.step;n++;}if(this.acc>=this.step){this.dropped+=Math.floor(this.acc/this.step);this.acc%=this.step;}return n;}}
 

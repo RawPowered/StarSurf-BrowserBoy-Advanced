@@ -1,4 +1,5 @@
-import {freshWorkshop,decodeWorkshop,customize} from './workshop.js';
+import {componentModifiers} from './components.js';
+import {freshWorkshop,decodeWorkshop,customize,buildFor} from './workshop.js';
 import {SHIPS,shipSpec,ownsShip,selectShip} from './ships.js';
 // Versioned local economy; callers must hold the shared game lock for writes.
 export const PROFILE_KEY='starsurf-profile-v1', SESSION_LOCK='starsurf-first-flight';
@@ -22,7 +23,7 @@ export function decodeProfile(raw){if(raw===null)return freshProfile();const p=J
 export function upgradeCost(id,level){const u=UPGRADES.find(u=>u.id===id);if(!u||!valid(level,u.max??MAX_LEVEL)||level===(u.max??MAX_LEVEL))return null;return Math.round(u.base*Math.pow(1.65,level)/5)*5;}
 export function purchase(profile,id){const level=profile.levels[id]??0,cost=upgradeCost(id,level);if(cost===null)return {ok:false,reason:'MAX LEVEL OR UNKNOWN UPGRADE',profile};if(profile.credits<cost)return {ok:false,reason:'NOT ENOUGH CREDITS',profile};return {ok:true,cost,profile:{...profile,revision:profile.revision+1,credits:profile.credits-cost,selectedShip:id.startsWith('ship_')?id.slice(5):profile.selectedShip??'vanguard',levels:{...profile.levels,[id]:level+1}}};}
 export function bankRun(profile,creditDelta,score){if(!valid(creditDelta)||!valid(score))throw Error('Invalid run settlement');if(!creditDelta&&score<=profile.bestScore)return profile;return {...profile,revision:profile.revision+1,credits:bounded(profile.credits+creditDelta),lifetimeCredits:bounded(profile.lifetimeCredits+creditDelta),bestScore:Math.max(profile.bestScore,score)};}
-export function deriveStats(profile=freshProfile(),activeShip=profile.selectedShip??'vanguard'){const l=profile.levels,s=shipSpec(ownsShip(profile,activeShip)?activeShip:'vanguard');return {ship:s.id,steer:s.steer,radius:s.radius,damage:s.damage*(1+l.cannon*.18),cooldown:1/(1+l.cycle*.12),maxShield:s.shield+l.shield*25,maxHull:s.hull+l.armor*25,speed:s.speed*(1+l.engine*.12),magnet:210*(1+l.magnet*.25),recharge:11*(1+l.recharge*.20),rail:l.rail===1,siege:l.siege===1};}
+export function deriveStats(profile=freshProfile(),activeShip=profile.selectedShip??'vanguard',activeBuild){const l=profile.levels,s=shipSpec(ownsShip(profile,activeShip)?activeShip:'vanguard'),b=activeBuild??buildFor(profile,s.id),m=componentModifiers(b);return {ship:s.id,steer:s.steer*m.steer,radius:s.radius*(b.body==='fortress'?1.05:1),damage:s.damage*(1+l.cannon*.18),cooldown:1/(1+l.cycle*.12),primaryDamage:m.primaryDamage,primaryCooldown:m.primaryCooldown,boostDrain:m.boostDrain,boostRecharge:m.boostRecharge,maxShield:Math.round((s.shield+l.shield*25)*m.shield),maxHull:Math.round((s.hull+l.armor*25)*m.hull),speed:s.speed*(1+l.engine*.12)*m.speed,magnet:210*(1+l.magnet*.25),recharge:11*(1+l.recharge*.20),rail:l.rail===1,siege:l.siege===1};}
 export class ProfileStore{
  constructor(storage){this.storage=storage;}
  read(){return decodeProfile(this.storage.getItem(PROFILE_KEY));}
