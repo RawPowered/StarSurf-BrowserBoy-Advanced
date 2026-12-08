@@ -21,7 +21,7 @@
   <link from="arena" to="rules" contract="authoritative vitals and damage" />
   <link from="arena" to="subsystems" contract="hull damage only" />
   <link from="arena" to="visualRules" contract="absorbed shield and actual hull loss" />
-  <link from="arena" to="damageRenderer" contract="local direction, repair and pooled spawn state" />
+  <link from="arena" to="damageRenderer" contract="local direction, geometry-fitted shield, repair and pooled spawn state" />
   <link from="damageRenderer" to="fleet" contract="shared primary armor geometry" />
   <link from="arena" to="particles" contract="bounded critical sparks" />
   <link from="arena" to="vapor" contract="bounded damage vapor" />

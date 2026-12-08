@@ -4,9 +4,11 @@
 
 A standalone, lighthearted 3D arcade space shooter built for browsers and browser extensions. Fly through seemingly endless space, blast asteroids, fight rival fleets, collect credits and build your hangar. No missions, accounts, lengthy introductions or complicated campaigns.
 
-**Current verified development preview: v0.0.16 — Immersion.**
+**Current verified development preview: v0.0.17 — Combat Overdrive 17A.**
 
-[Download Immersion v0.0.16](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/actions/runs/48002124982/artifacts/16142156704) · [Playable source branch](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/tree/feat/first-flight) · [Build and test results](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/actions/runs/48002124982) · [Development pull request](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/pull/1)
+17B directional damage is under automated qualification.
+
+[Download Combat Overdrive 17A](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/actions/runs/48101375435/artifacts/16185949295) · [Verified source branch](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/tree/feat/combat-overdrive-17a) · [Build and test results](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/actions/runs/48101375435) · [Development pull request](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/pull/1)
 
 ![Actual Fleet Wars gameplay: Vanguard-X flying through a belt near a ringed planet and orbital station, with the flight HUD](docs/screenshots/flight-and-fire.jpg)
 
@@ -105,8 +107,8 @@ Base statistics before upgrades. Owned ships can be selected for the next run wi
 
 ### Chrome / Edge extension
 
-1. Download the [verified Immersion artifact](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/actions/runs/48002124982/artifacts/16142156704) (GitHub sign-in may be required).
-2. Extract the outer artifact ZIP, then extract `StarSurf-BrowserBoy-Advance-0.0.16-extension.zip` into a permanent folder.
+1. Download the [verified Combat Overdrive 17A artifact](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/actions/runs/48101375435/artifacts/16185949295) (GitHub sign-in may be required).
+2. Extract the outer artifact ZIP, then extract `StarSurf-BrowserBoy-Advance-0.0.17-extension.zip` into a permanent folder.
 3. Open `chrome://extensions` or `edge://extensions`, enable Developer mode and choose **Load unpacked**.
 4. Select the extracted folder containing `manifest.json`. Open a new tab and select **Launch starship**.
 

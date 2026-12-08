@@ -4,7 +4,7 @@ import {CORSAIR,AEGIS,CIVILIAN,MAX_ALLIES,ESCORTS_PER_CAPITAL,opposed,playerHost
 import {reinforcementDelay,patrolDelay,attackVector} from './battle-flow.js';
 import {capitalEngagementPlan,engagementOffset} from '../engine/immersion-rules.js';
 import {Navigation} from '../engine/navigation.js';
-import {addRipple,addWear,tickRipples,unitImpact,ZONE_VECTORS,damageStage} from './damage-visual-rules.js';
+import {addRipple,addWear,syncWear,tickRipples,unitImpact,ZONE_VECTORS,damageStage} from './damage-visual-rules.js';
 import {DirectionalShield,HullWear} from '../rendering/combat-damage.js';
 import {fleetIndex} from '../rendering/fleet-style.js';
 import {impactZone} from '../engine/contact-rules.js';
@@ -15,7 +15,7 @@ const FORWARD=new T.Vector3(0,0,-1),UP=new T.Vector3(0,1,0),ZERO=new T.Vector3()
 export class Arena {
  constructor(scene,world,ship,onSound,fleet,texture){
   this.scene=scene;this.world=world;this.onSound=onSound;this.vitals=createVitals();this.systems=createSystems();this.squadStarts=0;this.factionKills=0;this.factionHits=0;this.escortStarts=0;this.fleetTimer=10;this.attackPasses=0;this.engagements=0;this.battleNotice=0;this.battleLabel='';this.fleetAim=new T.Vector3();this.leadAim=new T.Vector3();this.escortPoint=new T.Vector3();this.factionShots=0;this.swarmShots=0;this.eliteShots=0;this.stats={magnet:210};this.time=0;this.waveTimer=3;this.wave=0;this.kills=0;this.collected=0;this.damageEvents=0;this.damageNotice=0;this.lastDamage=null;this.impactQ=new T.Quaternion();this.impactVector=new T.Vector3();this.uid=0;this.random=rng(91437);this.enemies=[];this.neutrals=[];this.bolts=[];this.pickups=[];this.tmp=new T.Vector3();this.tmp2=new T.Vector3();this.dir=new T.Vector3();this.side=new T.Vector3();this.look=new T.Matrix4();this.targetQ=new T.Quaternion();this.cameraVec=new T.Vector3();this.aimVec=new T.Vector3();this.neutralTimer=0;this.nav=new Navigation(world,this);
-  this.playerWear=new HullWear(ship.root.children[0]);this.damageFXTimer=0;this.damageFXCursor=0;this.damagePoint=new T.Vector3();this.damageVelocity=new T.Vector3();
+  this.playerWear=new HullWear(ship.root.children[0]);this.damageFXTimer=0;this.damageFXCursor=0;this.damagePoint=new T.Vector3();this.damageVelocity=new T.Vector3();this.damageEnvelope=new T.Vector3(3.1,.68,3.2);
   const markerGeo=new T.SphereGeometry(.35,8,6);
   const palettes=[...CLASSES.map(c=>c.color),0x74d8ac];
   const lights=palettes.map(color=>new T.MeshBasicMaterial({color}));this.allyLight=new T.MeshBasicMaterial({color:0x63d9ff});
@@ -35,7 +35,7 @@ export class Arena {
   for(let i=0;i<MAX_NEUTRALS;i++)this.neutrals.push(make(true,i));
   const boltGeo=new T.CylinderGeometry(.42,.42,12,8),boltMat=new T.MeshBasicMaterial({color:0xff9471,toneMapped:false}),boltHalo=new T.CylinderGeometry(.9,.9,15,8),boltGlow=new T.MeshBasicMaterial({color:0xff3e22,transparent:true,opacity:.27,depthWrite:false,toneMapped:false,blending:T.AdditiveBlending});this.enemyBoltMat=boltMat;this.enemyBoltGlow=boltGlow;this.allyBoltMat=new T.MeshBasicMaterial({color:0xb8f6ff,toneMapped:false});this.allyBoltGlow=new T.MeshBasicMaterial({color:0x39c5ff,transparent:true,opacity:.30,depthWrite:false,toneMapped:false,blending:T.AdditiveBlending});for(let i=0;i<MAX_HOSTILE_SHOTS;i++){const mesh=new T.Mesh(boltGeo,boltMat);mesh.add(new T.Mesh(boltHalo,boltGlow));mesh.visible=false;scene.add(mesh);this.bolts.push({mesh,p:new T.Vector3(),prev:new T.Vector3(),v:new T.Vector3(),life:0,damage:0});}
   const pickGeo=new T.OctahedronGeometry(2.4),pickMat=new T.MeshBasicMaterial({color:0xffd36a,toneMapped:false});for(let i=0;i<MAX_PICKUPS;i++){const mesh=new T.Mesh(pickGeo,pickMat);if(texture)mesh.add(glowSprite(texture,0xffbd4e,9,.43));mesh.visible=false;scene.add(mesh);this.pickups.push({mesh,p:new T.Vector3(),life:0,value:0});}
-  this.shieldFX=new DirectionalShield(scene);this.playerShield=this.shieldFX.mesh;
+  this.shieldFX=new DirectionalShield(scene);this.playerShield=this.shieldFX.mesh;let radius=5.6;base.traverse(m=>{if(!m.isMesh||m.name==='Localized hull wear')return;const attr=m.geometry.attributes.position;for(let i=0;i<attr.count;i++)radius=Math.max(radius,Math.hypot(attr.getX(i),attr.getY(i),attr.getZ(i))*1.12);});this.playerShield.scale.setScalar(radius);
  }
  get count(){return this.enemies.reduce((n,e)=>n+Number(e.active),0);}
  get allyCount(){return this.enemies.filter(e=>e.active&&e.faction===AEGIS).length;}
@@ -48,9 +48,9 @@ export class Arena {
  despawn(e){e.active=false;e.root.visible=false;e.wear?.reset();}
  hit(e,damage,weapons,playerCredit=true,point=null){if(!e.active||!Number.isFinite(damage)||damage<=0)return false;if(playerCredit&&!playerHostile(e.faction))return false;const c=CLASSES[e.kind],before=e.hp;e.hp-=damage;e.flash=.2;if(playerCredit)weapons.hits++;else this.factionHits++;
   if(e.hp>0){const direction=point?this.damagePoint.copy(point).sub(e.p).applyQuaternion(this.impactQ.copy(e.q).invert()).normalize():this.damagePoint.set(0,0,-1);
-   const zone=impactZone(direction.x,direction.y,direction.z);if(e.wear)addWear(e.wear.state,zone,before-e.hp,c.hp);
+   const zone=impactZone(direction.x,direction.y,direction.z);if(e.wear){syncWear(e.wear.state,before,c.hp);addWear(e.wear.state,zone,before-e.hp,c.hp);}
    // Project the swept collision direction onto the visible model envelope.
-   direction.multiply(new T.Vector3(3.1,.68,3.2)).multiplyScalar(c.scale).applyQuaternion(e.q).add(e.p);
+   direction.multiply(this.damageEnvelope).multiplyScalar(c.scale).applyQuaternion(e.q).add(e.p);
    weapons.fx?.impact(direction.x,direction.y,direction.z,4);this.onSound?.('hit');return true;}this.despawn(e);if(playerCredit){this.kills++;weapons.score+=c.score;this.drop(e.p,c.reward);}else this.factionKills++;weapons.burst(e.p.x,e.p.y,e.p.z,14*c.scale);this.onSound?.('hit');return true;}
  drop(pos,value){const p=this.pickups.find(p=>p.life<=0);if(!p)return false;p.life=14;p.value=value;p.p.copy(pos);p.mesh.position.copy(pos);p.mesh.visible=true;return true;}
  target(pos,q,cone=.10,range=1600){this.dir.copy(FORWARD).applyQuaternion(q);let best=null,bestCost=Infinity;for(const e of this.enemies){if(!e.active||!playerHostile(e.faction))continue;this.aimVec.copy(e.p).sub(pos);const d=this.aimVec.length();if(d<1||d>range)continue;const angle=1-this.dir.dot(this.aimVec.multiplyScalar(1/d));if(angle>1-Math.cos(cone))continue;const cost=angle*1000+d*.002;if(cost<bestCost){best=e;bestCost=cost;}}return best;}
@@ -65,7 +65,7 @@ export class Arena {
 
  damage(amount,detail={kind:'WEAPON HIT',zone:'UNKNOWN'}){const beforeShield=this.vitals.shield,beforeHull=this.vitals.hull;if(!applyDamage(this.vitals,amount))return false;this.damageEvents++;this.damageNotice=2.2;const absorbed=beforeShield-this.vitals.shield,lost=beforeHull-this.vitals.hull;
   const direction=unitImpact(detail.direction,detail.zone);addRipple(this.shieldFX.pool,direction,detail.zone,absorbed,this.vitals.maxShield);
-  addWear(this.playerWear.state,detail.zone,lost,this.vitals.maxHull);
+  syncWear(this.playerWear.state,beforeHull,this.vitals.maxHull);addWear(this.playerWear.state,detail.zone,lost,this.vitals.maxHull);
   const system=damageSystem(this.systems,detail.zone,lost);this.lastDamage={...detail,system,shield:Math.round(beforeShield-this.vitals.shield),hull:Math.round(beforeHull-this.vitals.hull)};this.onSound?.('hit');return true;}
  update(dt,pos,q,weapons){
   this.time+=dt;this.battleNotice=Math.max(0,this.battleNotice-dt);this.damageNotice=Math.max(0,this.damageNotice-dt);tickVitals(this.vitals,dt);tickSystems(this.systems,dt);tickRipples(this.shieldFX.pool,dt);
@@ -90,7 +90,7 @@ export class Arena {
   const emit=(center,orientation,wear,scale,velocity)=>{const v=ZONE_VECTORS[wear.lastZone];this.damagePoint.set(v[0]*2.15,v[1]*.55,v[2]*2.55).multiplyScalar(scale).applyQuaternion(orientation).add(center);this.damageVelocity.set(0,0,10).applyQuaternion(orientation);if(velocity)this.damageVelocity.addScaledVector(velocity,-.025);fx.trails.damageVapor(this.damagePoint,this.damageVelocity);if(damageStage(wear.loss)===3)fx.sparks(this.damagePoint.x,this.damagePoint.y,this.damagePoint.z,1.6,4);};
   if(damageStage(this.playerWear.render(this.vitals.hull,this.vitals.maxHull))>=2)emit(pos,q,this.playerWear.state,1,null);
   // At most one nearby damaged fighter per tick; round-robin avoids starvation.
-  for(let n=0;n<this.enemies.length;n++){const i=this.damageFXCursor++%this.enemies.length,e=this.enemies[i];if(e.active&&e.wear&&e.p.distanceToSquared(pos)<550**2&&damageStage(1-e.hp/CLASSES[e.kind].hp)>=2){emit(e.p,e.q,e.wear.state,e.root.scale.x,e.velocity);break;}}
+  for(let n=0;n<this.enemies.length;n++){const i=this.damageFXCursor,e=this.enemies[i];this.damageFXCursor=(i+1)%this.enemies.length;if(e.active&&e.wear&&e.p.distanceToSquared(pos)<550**2&&damageStage(1-e.hp/CLASSES[e.kind].hp)>=2){emit(e.p,e.q,e.wear.state,e.root.scale.x,e.velocity);break;}}
  }
  render(alpha,pos,q,reduced=false,cockpit=false){for(const list of [this.enemies,this.neutrals])for(const e of list)if(e.active){e.root.position.lerpVectors(e.prev,e.p,alpha);e.root.quaternion.copy(e.prevQ).slerp(e.q,alpha);e.wear?.render(e.hp,CLASSES[e.kind].hp);}for(const b of this.bolts)if(b.life>0)b.mesh.position.lerpVectors(b.prev,b.p,alpha);this.playerWear.render(this.vitals.hull,this.vitals.maxHull);this.shieldFX.render(pos,q,reduced,cockpit);}
  rebase(shift){const x=shift[0]*CELL,y=shift[1]*CELL,z=shift[2]*CELL;for(const list of [this.enemies,this.neutrals])for(const e of list)if(e.active){e.p.x-=x;e.p.y-=y;e.p.z-=z;e.prev.x-=x;e.prev.y-=y;e.prev.z-=z;}for(const b of this.bolts)if(b.life>0){b.p.x-=x;b.p.y-=y;b.p.z-=z;b.prev.x-=x;b.prev.y-=y;b.prev.z-=z;}for(const p of this.pickups)if(p.life>0){p.p.x-=x;p.p.y-=y;p.p.z-=z;p.mesh.position.copy(p.p);}}

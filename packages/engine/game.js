@@ -137,9 +137,9 @@ export class Game{
  if(enemy&&ally){a.hit(enemy,50,w,true,enemy.p.clone().add(new T.Vector3(-10,0,0)));a.render(1,p,q);npc=enemy.hp===35&&enemy.wear.visible&&enemy.wear.state.zones[0]>0&&damageStage(enemy.wear.state.loss)===2;isolated=!ally.wear.visible&&enemy.wear.material!==ally.wear.material&&enemy.wear.overlays.every(o=>o.overlay.geometry===o.mesh.geometry);
   a.despawn(enemy);const again=a.spawnAt(1,p,false,AEGIS);reuse=again===enemy&&again.hp===85&&!again.wear.visible&&again.wear.state.zones.every(z=>z===0);a.despawn(again);a.despawn(ally);}
  // Compile both shaders on a real WebGL draw with actual player geometry.
- v.hull=30;v.shield=10;a.damage(5,{kind:'TEST',zone:'STARBOARD',direction:[1,0,0]});a.render(1,p,q);this.renderer.render(this.scene,this.camera);
+ v.hull=30;v.shield=10;a.damage(5,{kind:'TEST',zone:'STARBOARD',direction:[1,0,0]});a.render(1,p,q);const trails=this.fx.trails,cursor=trails.cursor;this.fx.motion=false;a.damageFXTimer=0;a.emitDamageFX(.22,p,q,this.fx);const vapor=trails.cursor!==cursor;const after=trails.cursor;this.fx.motion=true;a.emitDamageFX(1,p,q,this.fx);const motionSafe=trails.cursor===after;this.fx.motion=this.settings.motion;this.renderer.render(this.scene,this.camera);
  Object.assign(v,old);Object.assign(a.systems,systems);a.damageNotice=notice;a.lastDamage=last;a.damageEvents=events;a.playerWear.reset();tickRipples(a.shieldFX.pool,10);a.render(1,p,q);
- return {shieldOnly,oriented,overflow,progress,repaired,expired,bounded,npc,reuse,isolated,rippleCapacity:a.shieldFX.pool.length};
+ return {shieldOnly,oriented,overflow,progress,repaired,expired,bounded,npc,reuse,isolated,vapor,motionSafe,rippleCapacity:a.shieldFX.pool.length};
  }
  debugDamageVisual(){
  this.debugVisual();const a=this.arena,p=new T.Vector3(...this.local),v=a.vitals;

@@ -3,7 +3,7 @@
 |---|---|---|
 | 0.0.16 | Immersion 608d4146d8cf; CI 48093160141 | CI passed |
 | 17A | Faction geometry 059062aa2440; CI 48101375435 | CI passed, manual art/GPU open |
-| 17B | Directional damage and hull wear; isolated branch | Candidate, CI pending |
+| 17B | Directional damage and hull wear; isolated branch, shield shader robustness and bounded vapor regression | Candidate, CI pending |
 | 17C | Spatial combat audio | Planned |
 | 17D | Advanced destruction | Planned |
 | 17E | Integrated qualification and packaging | Planned |

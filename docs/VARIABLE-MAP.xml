@@ -8,6 +8,7 @@
   <variable name="IMPACT_ZONES" value="PORT STARBOARD VENTRAL DORSAL NOSE AFT" owner="packages/combat/damage-visual-rules.js" />
   <variable name="HullWear.state.zones" value="Float32Array(6)" owner="packages/rendering/combat-damage.js" />
   <variable name="HullWear.state.loss" value="0..1" owner="packages/combat/damage-visual-rules.js" />
+  <variable name="playerShield.scale" value="max(5.6, 1.12 * hull vertex radius)" owner="packages/combat/arena.js" />
   <variable name="damageFXTimer" value="0.22" unit="seconds" owner="packages/combat/arena.js" />
   <variable name="MAX_ENEMIES" value="24" owner="packages/combat/rules.js" />
   <variable name="MAX_HOSTILE_SHOTS" value="96" owner="packages/combat/rules.js" />
