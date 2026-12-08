@@ -1,0 +1,26 @@
+name: Immersion screenshot qualification
+on:
+  push:
+    branches: ['docs/immersion-capture-016']
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run build
+      - run: node tools/capture-immersion.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: immersion-captures
+          path: dist/immersion-captures/*.jpg
+          if-no-files-found: error
