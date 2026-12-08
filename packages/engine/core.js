@@ -9,7 +9,7 @@ export function neighbors(cell){const list=[];for(let x=-1;x<=1;x++)for(let y=-1
 export function planetsIn(cell){const [x,y,z]=cell; if(x===0&&y===0&&z===0)return [{id:'origin-a',p:[-1750,480,-3200],r:1040,kind:0,seed:0.21},{id:'origin-b',p:[1900,-650,-3200],r:620,kind:1,seed:0.67},{id:'origin-c',p:[540,1460,-3100],r:300,kind:2,seed:0.92}];const rand=rng(sectorSeed(x,y,z));if(rand()>.42)return [];return [{id:cell.join(':'),p:[(rand()-.5)*4600,(rand()-.5)*4600,(rand()-.5)*4600],r:220+rand()*720,kind:Math.floor(rand()*3),seed:rand()}];}
 export function visiblePlanets(cell,local){const result=[];for(const c of neighbors(cell))for(const p of planetsIn(c)){const pos=p.p.map((v,i)=>v+(c[i]-cell[i])*CELL);const distance=Math.hypot(...pos.map((v,i)=>v-local[i]));result.push({...p,pos,distance});}return result.sort((a,b)=>a.distance-b.distance||a.id.localeCompare(b.id)).slice(0,MAX_PLANETS);}
 export const FORMATIONS=Object.freeze(['BELT ARC','RUBBLE CLUSTER','DEBRIS STREAM','SCATTER FIELD']);
-export function formationKind(cell){return cell.every(v=>v===0)?'BELT ARC':FORMATIONS[sectorSeed(...cell,542)%FORMATIONS.length];}
+export function formationKind(cell){return cell.every(v=>v===0)?'BELT ARC':FORMATIONS[Math.floor(rng(sectorSeed(...cell,542))()*FORMATIONS.length)];}
 export function rockDescriptors(cell){
  const rand=rng(sectorSeed(...cell,414)),mode=formationKind(cell),origin=cell.every(v=>v===0),angle=rand()*Math.PI*2,ca=Math.cos(angle),sa=Math.sin(angle),cx=(rand()-.5)*1000,cz=(rand()-.5)*1000,cy=(rand()-.5)*600;
  const out=[],pockets=Array.from({length:5},()=>[(rand()-.5)*3900,(rand()-.5)*1700,(rand()-.5)*3900]);const planets=planetsIn(cell);
