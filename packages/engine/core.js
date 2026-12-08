@@ -8,8 +8,33 @@ export function rebase(local,cell){const shift=[0,0,0];for(let i=0;i<3;i++){shif
 export function neighbors(cell){const list=[];for(let x=-1;x<=1;x++)for(let y=-1;y<=1;y++)for(let z=-1;z<=1;z++)list.push([cell[0]+x,cell[1]+y,cell[2]+z]);return list;}
 export function planetsIn(cell){const [x,y,z]=cell; if(x===0&&y===0&&z===0)return [{id:'origin-a',p:[-1750,480,-3200],r:1040,kind:0,seed:0.21},{id:'origin-b',p:[1900,-650,-3200],r:620,kind:1,seed:0.67},{id:'origin-c',p:[540,1460,-3100],r:300,kind:2,seed:0.92}];const rand=rng(sectorSeed(x,y,z));if(rand()>.42)return [];return [{id:cell.join(':'),p:[(rand()-.5)*4600,(rand()-.5)*4600,(rand()-.5)*4600],r:220+rand()*720,kind:Math.floor(rand()*3),seed:rand()}];}
 export function visiblePlanets(cell,local){const result=[];for(const c of neighbors(cell))for(const p of planetsIn(c)){const pos=p.p.map((v,i)=>v+(c[i]-cell[i])*CELL);const distance=Math.hypot(...pos.map((v,i)=>v-local[i]));result.push({...p,pos,distance});}return result.sort((a,b)=>a.distance-b.distance||a.id.localeCompare(b.id)).slice(0,MAX_PLANETS);}
-export function rockDescriptors(cell){const r=rng(sectorSeed(...cell,414));return Array.from({length:MAX_ROCKS},(_,i)=>({x:(r()-.5)*CELL,y:(r()-.5)*CELL,z:(r()-.5)*CELL,s:5+r()*42,rx:r()*6.28,ry:r()*6.28,rz:r()*6.28}));}
-export function flightSpeed(speed,throttle,boost,charge,dt,multiplier=1){const active=boost&&charge>.025;const target=(active?420:throttle<0?0:throttle>0?210:85)*multiplier;return {speed:approach(speed,target,(active?180:throttle<0?200:80)*dt),charge:clamp(charge+(active?-.22:.13)*dt,0,1),boosting:active};}
+export const FORMATIONS=Object.freeze(['BELT ARC','RUBBLE CLUSTER','DEBRIS STREAM','SCATTER FIELD']);
+export function formationKind(cell){return cell.every(v=>v===0)?'BELT ARC':FORMATIONS[sectorSeed(...cell,542)%FORMATIONS.length];}
+export function rockDescriptors(cell){
+ const rand=rng(sectorSeed(...cell,414)),mode=formationKind(cell),origin=cell.every(v=>v===0),angle=rand()*Math.PI*2,ca=Math.cos(angle),sa=Math.sin(angle),cx=(rand()-.5)*1000,cz=(rand()-.5)*1000,cy=(rand()-.5)*600;
+ const out=[],pockets=Array.from({length:5},()=>[(rand()-.5)*3900,(rand()-.5)*1700,(rand()-.5)*3900]);const planets=planetsIn(cell);
+ for(let i=0;i<MAX_ROCKS;i++){
+  const s=5+Math.pow(rand(),1.55)*42,rx=rand()*6.28,ry=rand()*6.28,rz=rand()*6.28;let x,y,z;
+  for(let attempt=0;attempt<14;attempt++){
+   const scatter=i>=132||mode==='SCATTER FIELD';
+   if(origin&&i>=4&&i<52){const a=(i-4)/48*2.0+2.4+(rand()-.5)*.10,r=760+(rand()-.5)*300;x=-420+Math.cos(a)*r;y=-100+Math.sin(a)*130+(rand()-.5)*160;z=-1140+Math.sin(a)*r;}
+   else if(scatter){x=(rand()-.5)*5500;y=(rand()-.5)*5500;z=(rand()-.5)*5500;}
+   else if(mode==='BELT ARC'){const a=i/132*5.1+angle+(rand()-.5)*.14,r=1350+rand()*650;const u=Math.cos(a)*r,w=Math.sin(a)*r;x=cx+u*ca-w*sa;z=cz+u*sa+w*ca;y=cy+u*.18+(rand()-.5)*240;}
+   else if(mode==='RUBBLE CLUSTER'){const c=pockets[i%pockets.length],a=rand()*6.283,b=rand()*2-1,d=210+Math.pow(rand(),.4)*520,f=Math.sqrt(1-b*b);x=c[0]+Math.cos(a)*f*d;y=c[1]+b*d*.72;z=c[2]+Math.sin(a)*f*d;}
+   else{const t=(i/132-.5)*5100+(rand()-.5)*130,w=Math.sin(t*.0017)*330+(rand()-.5)*360;x=cx+t*ca-w*sa;z=cz+t*sa+w*ca;y=cy+Math.sin(t*.0011)*240+(rand()-.5)*260;}
+   x=clamp(x,-2800,2800);y=clamp(y,-2800,2800);z=clamp(z,-2800,2800);
+   if(origin&&Math.hypot(x,y,z)<180)continue;
+   if(planets.some(p=>Math.hypot(x-p.p[0],y-p.p[1],z-p.p[2])<p.r+s+120))continue;
+   if(out.some(o=>(o.x-x)**2+(o.y-y)**2+(o.z-z)**2<(o.s+s+14)**2))continue;
+   break;
+  }
+  // Last-resort scatter if a dense formation could not accept this object.
+  for(let j=0;j<16&&(planets.some(p=>Math.hypot(x-p.p[0],y-p.p[1],z-p.p[2])<p.r+s+120)||origin&&Math.hypot(x,y,z)<180||out.some(o=>(o.x-x)**2+(o.y-y)**2+(o.z-z)**2<(o.s+s+14)**2));j++){x=(rand()-.5)*5500;y=(rand()-.5)*5500;z=(rand()-.5)*5500;}
+  out.push({x,y,z,s,rx,ry,rz,formation:mode});
+ }
+ return out;
+}
+export function flightSpeed(speed,throttle,boost,charge,dt,multiplier=1){const active=boost&&charge>.025;const t=clamp(Number(throttle)||0,-1,1);const target=(active?420:t<0?85*(1+t):85+125*t)*multiplier;return {speed:approach(speed,target,(active?190:t<0?240:105)*dt),charge:clamp(charge+(active?-.22:.13)*dt,0,1),boosting:active};}
 export function deadzone(v,d=.17){return Math.abs(v)<=d?0:Math.sign(v)*(Math.abs(v)-d)/(1-d);}
 export class FixedClock{constructor(step=1/60,maxSteps=5){this.step=step;this.maxSteps=maxSteps;this.acc=0;this.dropped=0;}reset(){this.acc=0;}advance(elapsed,fn){this.acc+=clamp(elapsed,0,.15);let n=0;while(this.acc>=this.step&&n<this.maxSteps){fn(this.step);this.acc-=this.step;n++;}if(this.acc>=this.step){this.dropped+=Math.floor(this.acc/this.step);this.acc%=this.step;}return n;}}
 
