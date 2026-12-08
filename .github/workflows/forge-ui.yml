@@ -1,0 +1,26 @@
+name: Ship Forge II interface capture
+on:
+  push:
+    branches: ['docs/readme-capture-015']
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run build
+      - run: node tools/capture-forge.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ship-forge-ii-ui
+          path: dist/forge-captures/*.jpg
+          if-no-files-found: error
