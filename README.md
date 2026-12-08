@@ -4,9 +4,9 @@
 
 A standalone, lighthearted 3D arcade space shooter built for browsers and browser extensions. Fly through seemingly endless space, blast asteroids, fight rival fleets, collect credits and build your hangar. No missions, accounts, lengthy introductions or complicated campaigns.
 
-**Development candidate: v0.0.14 — Ship Forge.** The last verified downloadable preview is v0.0.13 Fleet Wars (links and screenshots below).
+**Current verified development preview: v0.0.14 — Ship Forge.**
 
-[Download the latest verified build](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/actions/runs/47971820022/artifacts/16127408670) · [Playable source branch](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/tree/feat/first-flight) · [Build and test results](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/actions/runs/47971820022) · [Development pull request](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/pull/1)
+[Download Ship Forge v0.0.14](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/actions/runs/47986714156/artifacts/16135661102) · [Playable source branch](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/tree/feat/first-flight) · [Build and test results](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/actions/runs/47986714156) · [Development pull request](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/pull/1)
 
 ![Actual Fleet Wars gameplay: Vanguard-X flying through a belt near a ringed planet and orbital station, with the flight HUD](docs/screenshots/flight-and-fire.jpg)
 
@@ -32,9 +32,13 @@ The verified WebGL renderer showcase demonstrates the faction combat environment
 
 Buy ships, unlock heavy weapons and upgrade your systems with locally saved credits. [Keyboard-driven screenshot capture workflow](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/actions/runs/47974963602).
 
-## Ship Forge development candidate
+## Ship Forge — new in v0.0.14
 
-[Ship Forge design and implementation](docs/SHIP-FORGE.md) adds calibrated controller response, optional event-driven haptics, adaptive battle pacing, and a modular ship builder with independently painted parts and a live 3D preview. This candidate requires its own passing release workflow.
+[Ship Forge design and implementation](docs/SHIP-FORGE.md) adds calibrated controller response, optional event-driven haptics, adaptive battle pacing, and a modular ship builder with independently painted parts and a live 3D preview. The [verified release workflow](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/actions/runs/47986714156) passed 48 unit tests, browser gameplay and saved customization checks, WebGL capture and packaging.
+
+![Ship Forge staged in-engine capture: customized Talon-X wings, graphite body, red wing armor and gold trim](docs/screenshots/ship-forge-scene.png)
+
+Actual staged renderer scene from v0.0.14; the normal-play screenshots above remain from v0.0.13.
 
 ## What you can play today
 
@@ -71,8 +75,8 @@ Base statistics before upgrades. Owned ships can be selected for the next run wi
 
 ### Chrome / Edge extension
 
-1. Download the [verified Fleet Wars artifact](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/actions/runs/47971820022/artifacts/16127408670) (GitHub sign-in may be required).
-2. Extract the outer artifact ZIP, then extract `StarSurf-BrowserBoy-Advance-0.0.13-extension.zip` into a permanent folder.
+1. Download the [verified Ship Forge artifact](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/actions/runs/47986714156/artifacts/16135661102) (GitHub sign-in may be required).
+2. Extract the outer artifact ZIP, then extract `StarSurf-BrowserBoy-Advance-0.0.14-extension.zip` into a permanent folder.
 3. Open `chrome://extensions` or `edge://extensions`, enable Developer mode and choose **Load unpacked**.
 4. Select the extracted folder containing `manifest.json`. Open a new tab and select **Launch starship**.
 
@@ -119,14 +123,15 @@ Three.js r180, native ES modules, WebGL 2, Web Audio, Gamepad API and a minimal 
 
 The active simulation is bounded: 24 combat fighters (including up to 6 allies), 4 civilian spacecraft, 2 capital ships, 3 stations, 180 asteroids, 253 targetable rock fragments, 128 player shots and 96 NPC projectiles. These are design caps, not measured device-memory usage.
 
-**Verified v0.0.13 baseline:** 44/44 unit tests, browser gameplay smoke tests, WebGL frame capture, visible-pixel verification and packaging passed in [CI run 47971820022](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/actions/runs/47971820022). The additional screenshots are from [CI run 47974963602](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/actions/runs/47974963602).
+**Previous verified v0.0.13 baseline:** 44/44 unit tests, browser gameplay smoke tests, WebGL frame capture, visible-pixel verification and packaging passed in [CI run 47971820022](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/actions/runs/47971820022). The additional screenshots are from [CI run 47974963602](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/actions/runs/47974963602).
 
 The release remains a development preview on an unmerged branch, not a browser-store release. Real-device GPU performance, long-duration memory behavior, physical-controller qualification and final balance remain open. Actions artifacts have a limited retention period; the screenshots in this README are committed files and do not depend on artifact availability.
 
 ## Development roadmap
 
 - **Completed through Fleet Wars (v0.0.13):** first flight, combat, garage progression, visual overdrive, fracture fields, physical contacts, orbital structures, heavy weapons, deeper planetary rendering, rival fleets and persistent hangar.
-- **Next proposed milestone — Immersion (v0.0.14):** first-person cockpit with functional instruments, adaptive graphics/frame-rate optimization and multi-stage capital ship destruction. Subsequent work includes distinctive faction art, spatial audio, shield/hull effects and cinematic cameras.
+- **Completed in Ship Forge (v0.0.14):** improved controls, optional haptics, adaptive battle pacing and persistent wing/paint customization.
+- **Next proposed milestone — Immersion:** first-person cockpit with functional instruments, adaptive graphics/frame-rate optimization and multi-stage capital ship destruction. Subsequent work includes distinctive faction art, spatial audio, shield/hull effects and cinematic cameras.
 
 ## Documentation
 
