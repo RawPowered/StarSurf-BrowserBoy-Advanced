@@ -4,7 +4,7 @@
 
 A standalone, lighthearted 3D arcade space shooter for browsers and browser extensions. Fly through apparently endless space, destroy asteroids, battle enemies and swarms, earn credits, and upgrade your ship. No missions, lengthy introductions, complex NPCs, or account required.
 
-**Status:** v0.0.9 Impact Vector (development preview). Source is ready for build and review; see CI and manual test gates before calling it qualified.
+**Status:** v0.0.10 Orbital Frontier (development preview). Source is ready for build and review; see CI and manual test gates before calling it qualified.
 
 ## Project contract
 
@@ -39,7 +39,7 @@ The repository is named `StarSurf-BrowserBoy-Advanced`; the working product name
 
 ## Next milestone
 
-[Impact Vector](docs/IMPACT-VECTOR.md) adds swept ship collision, directional damage feedback, planetary warning/exclusion zones, proportional throttle, precision mode, seeded asteroid formations, continuous engine ribbons and missile exhaust vapor. Existing progression remains intact.
+[Orbital Frontier](docs/ORBITAL-FRONTIER.md) adds massive neutral stations, modular hostile capital ships, and obstacle-aware fighter navigation. Existing flight, fracture and progression remain intact.
 
 ## Run the candidate
 

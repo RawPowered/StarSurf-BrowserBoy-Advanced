@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "StarSurf BrowserBoy Advance",
-  "version": "0.0.9",
-  "description": "Instant arcade starship flight. Impact Vector development preview.",
+  "version": "0.0.10",
+  "description": "Instant arcade starship flight. Orbital Frontier development preview.",
   "chrome_url_overrides": {
     "newtab": "index.html"
   },
