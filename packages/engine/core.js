@@ -48,7 +48,7 @@ export function segmentSphere(ax,ay,az,bx,by,bz,cx,cy,cz,r){const dx=bx-ax,dy=by
 export function rockField(cell,local){
  const candidates=[];const resident=new Set();
  for(const c of neighbors(cell)){
-  const key=c.join(':');resident.add(key);const rocks=rockDescriptors(c);
+  const key=c.join(':');resident.add(key);const rocks=rockDescriptors(c),stations=stationsIn(c);
   if(c.every(v=>v===0)){
    Object.assign(rocks[0],{x:0,y:0,z:-280,s:19});
    Object.assign(rocks[1],{x:4,y:0,z:-640,s:27});
@@ -56,7 +56,7 @@ export function rockField(cell,local){
    Object.assign(rocks[3],{x:-75,y:-22,z:-490,s:25});
   }
   const dx=(c[0]-cell[0])*CELL,dy=(c[1]-cell[1])*CELL,dz=(c[2]-cell[2])*CELL;
-  for(let i=0;i<rocks.length;i++){const r=rocks[i],x=r.x+dx,y=r.y+dy,z=r.z+dz;const d=(x-local[0])**2+(y-local[1])**2+(z-local[2])**2;candidates.push({...r,x,y,z,sector:key,id:key+'/'+i,d});}
+  for(let i=0;i<rocks.length;i++){const r=rocks[i];if(stations.some(s=>Math.hypot(r.x-s.p[0],r.y-s.p[1],r.z-s.p[2])<s.radius+r.s+45))continue;const x=r.x+dx,y=r.y+dy,z=r.z+dz;const d=(x-local[0])**2+(y-local[1])**2+(z-local[2])**2;candidates.push({...r,x,y,z,sector:key,id:key+'/'+i,d});}
  }
  candidates.sort((a,b)=>a.d-b.d||(a.id<b.id?-1:a.id>b.id?1:0));
  return {resident,rocks:candidates.slice(0,MAX_ROCKS)};
@@ -68,3 +68,10 @@ export class RockMemory{
  alive(rock){return !this.destroyed.get(rock.sector)?.has(rock.id);}
  get size(){let total=0;for(const set of this.destroyed.values())total+=set.size;return total;}
 }
+
+export const MAX_STATIONS=3,MAX_CAPITALS=2;
+export function stationsIn(cell){
+ const key=cell.join(':'),r=rng(sectorSeed(...cell,9291));if(cell.every(v=>v===0))return [{id:key+'/relay',name:'ORBITAL RELAY',kind:0,p:[640,170,-1420],yaw:.22,radius:185},{id:key+'/foundry',name:'FRONTIER FOUNDRY',kind:1,p:[-1380,-240,-1250],yaw:-.48,radius:185}];
+ if(r()>.38)return [];const planets=planetsIn(cell);for(let i=0;i<12;i++){const p=[(r()-.5)*4100,(r()-.5)*3000,(r()-.5)*4100];if(planets.every(o=>Math.hypot(...p.map((v,j)=>v-o.p[j]))>o.r+420)){const kind=r()<.5?0:1;return [{id:key+'/station',name:kind?'FRONTIER FOUNDRY':'ORBITAL RELAY',kind,p,yaw:r()*Math.PI*2,radius:185}];}}return [];
+}
+export function visibleStations(cell,local){const list=[];for(const c of neighbors(cell))for(const s of stationsIn(c)){const pos=s.p.map((v,i)=>v+(c[i]-cell[i])*CELL);list.push({...s,pos,distance:Math.hypot(...pos.map((v,i)=>v-local[i]))});}return list.sort((a,b)=>a.distance-b.distance||a.id.localeCompare(b.id)).slice(0,MAX_STATIONS);}

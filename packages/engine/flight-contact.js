@@ -4,6 +4,7 @@ export class FlightContact{
  constructor(world,arena,fx){this.world=world;this.arena=arena;this.fx=fx;this.normal=new T.Vector3();this.end=new T.Vector3();this.start=new T.Vector3();this.relative=new T.Vector3();this.local=new T.Vector3();this.inv=new T.Quaternion();this.surface=new T.Vector3();this.cooldown=0;this.noticeTime=0;this.notice='';this.events=0;this.last=null;}
  scan(a,b){let best=null;const aa=a.toArray(),bb=b.toArray();const consider=(hit,kind,velocity=null)=>{if(hit&&(!best||hit.t<best.t-1e-8||Math.abs(hit.t-best.t)<1e-8&&hit.depth<best.depth))best={...hit,kind,velocity};};
  for(const p of this.world.planets){if(!p.descriptor)continue;const hit=sphereContact(aa,bb,p.root.position.toArray(),p.descriptor.r+PLANET_BUFFER+PLAYER_RADIUS);consider(hit,'PLANETARY BOUNDARY');}
+ const structure=this.world.structures?.contact(a,b,PLAYER_RADIUS,best?.t??1.000001);if(structure)consider(structure,structure.kind,structure.velocity);
  const rock=this.world.mining.contact(a,b,PLAYER_RADIUS,best?.t??1.000001);if(rock)consider(rock,rock.kind==='chunk'?'ROCK FRAGMENT':'ASTEROID',rock.chunk?.v??null);
  for(const list of [this.arena.enemies,this.arena.neutrals])for(const e of list){if(!e.active)continue;consider(sphereContact(aa,bb,e.p.toArray(),6.5*e.root.scale.x+PLAYER_RADIUS),'SPACECRAFT',e.velocity);}
  return best;}
@@ -12,5 +13,5 @@ export class FlightContact{
  const damage=impactDamage(hit.kind,closing);if(damage>0&&this.cooldown<=0){this.local.copy(this.normal).negate().applyQuaternion(this.inv.copy(q).invert());const zone=impactZone(this.local.x,this.local.y,this.local.z),v=this.arena.vitals,shield=v.shield,hull=v.hull;this.arena.damage(damage,{kind:hit.kind,zone,closing:Math.round(closing)});this.last={kind:hit.kind,zone,shield:Math.round(shield-v.shield),hull:Math.round(hull-v.hull),closing:Math.round(closing)};this.events++;this.cooldown=.65;this.noticeTime=2.1;this.notice=hit.kind+' · '+zone+' IMPACT';this.surface.copy(pos).addScaledVector(this.normal,-PLAYER_RADIUS);this.fx?.impact(this.surface.x,this.surface.y,this.surface.z,Math.min(9,2+closing*.028));}
  remaining*=1-hit.t;if(hit.t<.00001&&closing<1&&hit.depth<.01)break;}
  let warning='';for(const p of this.world.planets){if(!p.descriptor)continue;const gap=pos.distanceTo(p.root.position)-p.descriptor.r;if(gap<PLANET_CAUTION){warning=gap<PLANET_BUFFER+PLAYER_RADIUS+12?'PLANETARY EXCLUSION · TURN AWAY':'PLANET APPROACH · REDUCE SPEED';break;}}
- return this.noticeTime>0?this.notice:warning;}
+ if(!warning&&this.world.structures){const near=this.world.structures.objects().find(s=>s.active&&pos.distanceToSquared(s.p)<(s.radius+65)**2);if(near)warning=near.kind==='station'?'STATION PROXIMITY · WATCH CLEARANCE':'CAPITAL SHIP PROXIMITY';}return this.noticeTime>0?this.notice:warning;}
 }
