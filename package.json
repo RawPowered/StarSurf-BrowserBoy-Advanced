@@ -1,0 +1,20 @@
+{
+  "name": "starsurf-browserboy-advance",
+  "version": "0.0.13",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "start": "node tools/serve.mjs",
+    "test": "node --test",
+    "check": "node tools/check.mjs",
+    "smoke": "node tools/smoke.mjs",
+    "visual": "node tools/visual.mjs"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  }
+}

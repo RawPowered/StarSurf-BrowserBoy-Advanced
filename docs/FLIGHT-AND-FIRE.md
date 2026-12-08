@@ -1,0 +1,11 @@
+# 0.0.3 Flight & Fire — First Contact preview
+
+User test of 0.0.2 confirmed browser launch, A boost and stick navigation; reported jitter and no weapons. Recording shows large chase-distance changes during boost and close planetary approaches. Changes target fixed-step pose stepping and world-space camera lag; physical jitter fix needs device retest.
+
+- Fixed-step interpolated position/quaternion, time-based input damping, ship-relative camera distance, reduced boost FOV shift and lower standard render pixel ratio. Camera remains stable during rebases. Planet exclusion radius increased to reduce camera surface clipping; ring frequency damped to reduce distant aliasing.
+- RT/R2 or Space pulse cannon; LT/L2 or X missile; controller X/Square alternate cannon; A/Cross boost unchanged; B/Circle or C barrel roll (cooldown, no invulnerability); LB/RB or Q/E roll; sticks retain prior axes. Start pause/resume, Y/Triangle settings, View/Share diagnostics. D-pad/left stick select menu items, horizontal adjusts sliders/selects, A selects, B closes settings. Standard-mapped pads only; arbitrary nonstandard HID mapping and user remapping remain pending.
+- Two distinct pooled projectile types (128 max), swept segment/sphere collisions, 32 burst objects, hit audio, destructible asteroids, visible run score and credits. Starter targets placed ahead of initial ship; no NPC AI yet. Credits/score are session-only, no upgrades or persistent economy. Missiles are unguided; no missile lock or damage model yet.
+- No new external assets or permissions. Install the 0.0.3 CI extension ZIP or replace prior extracted directory and reload in chrome://extensions / edge://extensions. Test sticks, A, triggers, bumpers, B, menu selection, aim and firing at initial rocks. Toggle diagnostics via F3 or View; compare flight smoothness and FPS at normal and boost speed. Full hardware visual/controller qualification and sustained traversal remain pending.
+
+## Test gate
+CI includes 8 unit tests (original five plus segment hit, damping/interpolation and standard pad mapping), syntax/asset checks, browser build, headless WebGL smoke requiring primary and missile fire, at least one asteroid hit, score, bounded pool and camera distance, then ZIP packaging. CI result must be inspected before delivery. This is a preview of First Contact, not completion of that milestone.

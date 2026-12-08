@@ -1,0 +1,17 @@
+{
+  "id": "kenney-space-kit-craft-cargoa.glb",
+  "author": "Kenney",
+  "source_url": "https://kenney.nl/assets/space-kit",
+  "mirror_url": "https://github.com/Hidencod/tge-assets/blob/e5bd31ec8b339b25d66dd5816a21dd517bd1ae87/packs/space-kit/craft-cargoa.glb",
+  "upstream_revision": "e5bd31ec8b339b25d66dd5816a21dd517bd1ae87",
+  "git_blob_sha1": "65ec764a42d4223704727f7534053225a30ff2df",
+  "license_spdx": "CC0-1.0",
+  "license_evidence": "https://kenney.nl/assets/space-kit",
+  "attribution": "Kenney Space Kit; GLB conversion from Hidencod/tge-assets",
+  "modifications": "Runtime normalization and replacement materials; source unchanged",
+  "output_paths": [
+    "assets/optimized/craft-cargoa.glb"
+  ],
+  "review_status": "license and GLB structure reviewed; visual qualification pending",
+  "review_date": "2026-12-07"
+}

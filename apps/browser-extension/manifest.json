@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "StarSurf BrowserBoy Advance",
+  "version": "0.0.13",
+  "description": "Instant arcade starship flight. Fleet Wars development preview.",
+  "chrome_url_overrides": {
+    "newtab": "index.html"
+  },
+  "action": {
+    "default_title": "Launch StarSurf"
+  },
+  "background": {
+    "service_worker": "toolbar.js"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}

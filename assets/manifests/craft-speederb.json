@@ -1,0 +1,17 @@
+{
+  "id": "kenney-space-kit-craft-speederb.glb",
+  "author": "Kenney",
+  "source_url": "https://kenney.nl/assets/space-kit",
+  "mirror_url": "https://github.com/Hidencod/tge-assets/blob/e5bd31ec8b339b25d66dd5816a21dd517bd1ae87/packs/space-kit/craft-speederb.glb",
+  "upstream_revision": "e5bd31ec8b339b25d66dd5816a21dd517bd1ae87",
+  "git_blob_sha1": "b6436ecf7a599f801e8fd63aa1655287be8d1660",
+  "license_spdx": "CC0-1.0",
+  "license_evidence": "https://kenney.nl/assets/space-kit",
+  "attribution": "Kenney Space Kit; GLB conversion from Hidencod/tge-assets",
+  "modifications": "Runtime normalization and replacement materials; source unchanged",
+  "output_paths": [
+    "assets/optimized/craft-speederb.glb"
+  ],
+  "review_status": "license and GLB structure reviewed; visual qualification pending",
+  "review_date": "2026-12-07"
+}
