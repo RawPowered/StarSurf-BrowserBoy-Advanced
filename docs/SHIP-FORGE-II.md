@@ -1,0 +1,12 @@
+# Ship Forge II 0.0.15
+
+Modular performance builds and expanded cosmetic customization. Preserve the three hulls, four existing wings, weapon unlocks, credits, local save, fixed entity capacities, controller/keyboard, haptics and Fleet Wars.
+
+## Components
+All four new slots have stock and two paid alternatives, permanently owned across all owned hulls. Engine Vector-X (480 CR): speed x1.16, turn x1.08, boost drain x1.10; Ion (620 CR): speed x.92, drain x.80, recharge x1.15. Cockpit Recon (300 CR): turn x1.12, shield x.92; Citadel (450 CR): shield x1.14, turn x.93. Body Aero (420 CR): speed x1.10, turn x1.07, hull x.88; Fortress (700 CR): hull x1.25, speed x.90, turn x.92, collision sphere x1.05. Mount Rapid (550 CR): primary damage x.90, primary cooldown x.82; Siege (750 CR): damage x1.20, cooldown x1.18. Multipliers apply to existing hull + upgrade stats. Secondary weapons unchanged. Existing wing choices remain cosmetic. Hull/body, wing, engine, cockpit and mount use distinct local meshes; custom engines align nozzles, exhausts and wakes; new hardpoints determine actual projectile origin and muzzle flash. Stock launch geometry retains legacy offsets for compatibility. Collision still uses conservative sphere proxies. No freeform asymmetric parts.
+
+## Studio
+Category tabs, live computed stats, 3D orbit, drag and zoom, six color channels (hull, wings, trim, engine, weapon mounts, exhaust), presets plus custom 24-bit RGB, factory/matte/brushed alloy/gloss finishes, three saved build slots per hull. Paint, finishes, preset save/load and owned-part re-equipping free. Save slot overwrites; load requires existing owned parts. Per-hull builds and shared unlocks survive restarts. Legacy 0.0.14 workshop saves migrate to stock new slots, preserving prior paint, wing, ownership, credits. Do not downgrade and save: older versions can discard new fields. Build snapshot is fixed until next run; shared economy upgrades continue to apply according to existing rules. No additional browser permissions or dependencies.
+
+## Gates
+53 unit tests, all previous regressions, actual component purchases, RGB/finish/preset persistence, live preview model, custom flight geometry/materials, boost drain, primary damage/cooldown/muzzle alignment, active-build isolation, rendered frame and package. Real hardware, UI acceptance, sustained performance and balance pending. Draft unmerged. Cinematic fleet expansion, functional cockpit camera, decals and number graphics deferred to following passes.

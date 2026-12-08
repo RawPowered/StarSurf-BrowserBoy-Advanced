@@ -4,7 +4,7 @@
 
 A standalone, lighthearted 3D arcade space shooter built for browsers and browser extensions. Fly through seemingly endless space, blast asteroids, fight rival fleets, collect credits and build your hangar. No missions, accounts, lengthy introductions or complicated campaigns.
 
-**Current verified development preview: v0.0.14 — Ship Forge.**
+**Development candidate: v0.0.15 — Ship Forge II.** Last verified downloadable preview: v0.0.14 Ship Forge (links below).
 
 [Download Ship Forge v0.0.14](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/actions/runs/47986714156/artifacts/16135661102) · [Playable source branch](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/tree/feat/first-flight) · [Build and test results](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/actions/runs/47986714156) · [Development pull request](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/pull/1)
 
@@ -32,7 +32,11 @@ The verified WebGL renderer showcase demonstrates the faction combat environment
 
 Buy ships, unlock heavy weapons and upgrade your systems with locally saved credits. [Keyboard-driven screenshot capture workflow](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/actions/runs/47974963602).
 
-## Ship Forge — new in v0.0.14
+## Ship Forge II — development candidate
+
+[Modular component and customization contract](docs/SHIP-FORGE-II.md): interchangeable drive, cockpit, body and weapon hardpoints; performance tradeoffs; custom RGB/finish channels; per-hull build presets. Candidate requires its own passing release workflow.
+
+## Ship Forge — v0.0.14
 
 [Ship Forge design and implementation](docs/SHIP-FORGE.md) adds calibrated controller response, optional event-driven haptics, adaptive battle pacing, and a modular ship builder with independently painted parts and a live 3D preview. The [verified release workflow](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/actions/runs/47986714156) passed 48 unit tests, browser gameplay and saved customization checks, WebGL capture and packaging.
 
