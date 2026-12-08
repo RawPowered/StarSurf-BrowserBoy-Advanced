@@ -1,42 +1,136 @@
 # StarSurf BrowserBoy Advance
 
-> Open a tab. Launch a starship. Cause absolute chaos.
+**Open a tab. Launch a starship. Cause absolute chaos.**
 
-A standalone, lighthearted 3D arcade space shooter for browsers and browser extensions. Fly through apparently endless space, destroy asteroids, battle enemies and swarms, earn credits, and upgrade your ship. No missions, lengthy introductions, complex NPCs, or account required.
+A standalone, lighthearted 3D arcade space shooter built for browsers and browser extensions. Fly through seemingly endless space, blast asteroids, fight rival fleets, collect credits and build your hangar. No missions, accounts, lengthy introductions or complicated campaigns.
 
-**Status:** Planning / pre-production (v0.0.1 planning baseline). No playable build yet.
+**Current playable development preview: v0.0.13 — Fleet Wars.**
 
-## Project contract
+[Download the latest verified build](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/actions/runs/47971820022/artifacts/16127408670) · [Playable source branch](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/tree/feat/first-flight) · [Build and test results](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/actions/runs/47971820022) · [Development pull request](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/pull/1)
 
-- Instant access through a new-tab launcher and a standalone browser build.
-- Real-time three-dimensional aerial combat with keyboard and controller support.
-- Visually rich space, non-enterable planets, asteroids, neutral traffic and increasingly challenging enemies.
-- Bounded memory through seeded, regenerating sectors, pooling, and capped active simulation.
-- Local credits, score, and upgrade progression; no server required for core play.
-- Reuse license-cleared resources before building equivalent assets or systems.
-- Keep BrowserBoy independent of the main StarSurf runtime.
-- No missions, walkable worlds, complex NPCs, crafting, multiplayer or mandatory accounts in the initial scope.
+![Actual Fleet Wars gameplay: Vanguard-X flying through a belt near a ringed planet and orbital station, with the flight HUD](docs/screenshots/flight-and-fire.jpg)
 
-## Planning documentation
+## Gameplay screenshots
 
-- [Game bible](docs/GAME-BIBLE.md)
-- [Technical architecture](docs/ARCHITECTURE.md)
-- [Visual and interaction direction](docs/DESIGN-RULES.md)
-- [Asset intake and licensing](docs/ASSET-LICENSES.md)
-- [Performance and validation](docs/PERFORMANCE.md)
-- [Roadmap and first playable backlog](docs/ROADMAP.md)
-- [Browser extension contract](docs/BROWSER-EXTENSION.md)
-- [Development directives](AGENTS.md)
-- [Third-party notices](THIRD-PARTY-NOTICES.md)
+Captured directly from the v0.0.13 browser build at 1280 × 720. The first two images are from a normal game launch driven by automated keyboard inputs; the garage was opened during that same run. The fleet showcase is a separately staged scene rendered by the real game engine, not concept art.
 
-## Technology direction
+### Flight, mining and exploration
 
-TypeScript, Three.js, Vite, glTF/GLB, Web Audio and Gamepad API. WebGL 2 baseline and Chrome/Edge Manifest V3 are proposed initial targets. Final dependency versions and browser compatibility must be verified during implementation. No dependencies or third-party assets have been imported yet.
+![Actual gameplay with active boost, engine wakes and a targetable detached asteroid fragment](docs/screenshots/boost-and-combat.jpg)
+
+Fly, fire, break apart asteroids and earn credits. Engine wakes, planetary rings, physical obstacles and the live HUD are rendered in real time.
+
+### Fleet Wars — renderer showcase
+
+![Staged in-engine Fleet Wars scene featuring fighters, orbital structures, capital ship and asteroid debris](docs/screenshots/fleet-wars-scene.png)
+
+The verified WebGL renderer showcase demonstrates the faction combat environment, destructible structures and projectile effects. [Capture and test provenance](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/actions/runs/47971820022).
+
+### Starship garage
+
+![Actual garage interface with three ship choices, saved credits and upgrade cards](docs/screenshots/starship-garage.jpg)
+
+Buy ships, unlock heavy weapons and upgrade your systems with locally saved credits. [Keyboard-driven screenshot capture workflow](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/actions/runs/47974963602).
+
+## What you can play today
+
+- Responsive 3D chase-camera flight with keyboard and standard gamepad support, proportional throttle, boost, roll and precision mode.
+- Regenerating seeded sectors, mineral-rich asteroid formations, planetary atmospheres, rings and orbital stations.
+- Progressive asteroid fracture: remove sections and shoot detached chunks into smaller shards.
+- Physical contact with rocks, spacecraft and structures; speed-dependent shield/hull damage and temporary directional subsystem impairment.
+- Pulse cannon, homing missile, unlockable Rail Lance and Siege Torpedo.
+- Corsair raiders, interceptors, coordinated drone swarms, elite gunships and modular dreadnoughts with escorts.
+- Independent allied Aegis patrols that fight Corsairs and capital ships. NPC-only kills do not earn player rewards.
+- Persistent ship ownership, credit balance, best score and shared garage upgrades. Three hulls with different handling and durability.
+- Offline core gameplay, finite active entity pools, floating-origin rebasing and low/standard/high graphics settings.
+
+## Pick your starship
+
+| Starship | Unlock | Shield | Hull | Speed | Turn | Damage |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Vanguard-X — multirole | Included | 100 | 100 | 100% | 100% | 100% |
+| Spectre-R — interceptor | 650 CR | 80 | 80 | 124% | 125% | 90% |
+| Bastion-M — heavy assault | 1,400 CR | 145 | 160 | 78% | 74% | 118% |
+
+Base statistics before upgrades. Owned ships can be selected for the next run without repurchasing. Mid-run selection does not repair the active ship.
+
+### Arsenal
+
+| Weapon | Unlock | Base damage |
+| --- | ---: | ---: |
+| Pulse Cannon | Included | 27 |
+| Homing Missile | Included | 95 |
+| Rail Lance | 450 CR | 165 |
+| Siege Torpedo | 850 CR | 240 |
+
+## Get playing
+
+### Chrome / Edge extension
+
+1. Download the [verified Fleet Wars artifact](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/actions/runs/47971820022/artifacts/16127408670) (GitHub sign-in may be required).
+2. Extract the outer artifact ZIP, then extract `StarSurf-BrowserBoy-Advance-0.0.13-extension.zip` into a permanent folder.
+3. Open `chrome://extensions` or `edge://extensions`, enable Developer mode and choose **Load unpacked**.
+4. Select the extracted folder containing `manifest.json`. Open a new tab and select **Launch starship**.
+
+To update, replace files in the same installed extension folder and reload it. Keep a backup before downgrading; older versions can discard newly added save fields. The extension overrides the new-tab page; disabling it restores the normal browser behavior.
+
+### Build and run locally
+
+The default branch retains the planning baseline; the playable implementation is currently under review on `feat/first-flight`. Use Node.js 22+ and npm.
+
+```sh
+git clone --branch feat/first-flight https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced.git
+cd StarSurf-BrowserBoy-Advanced
+npm ci
+npm run check
+npm test
+npm run build
+npm start
+```
+
+Open `http://127.0.0.1:4173` for the standalone game. The build produces `dist/web` and `dist/extension`; load the latter as an unpacked extension. The artifact also includes a standalone web ZIP. Serve the web build over localhost or an appropriate web server rather than opening the HTML as a file.
+
+## Flight controls
+
+| Action | Keyboard | Xbox-style standard controller |
+| --- | --- | --- |
+| Pitch / yaw | WASD or arrows | Left stick |
+| Roll | Q / E | Right stick horizontal or LB / RB |
+| Throttle / brake | R / F | Right stick vertical |
+| Boost | Shift | A |
+| Precision flight | Hold Z | Hold L3 |
+| Pulse cannon | Space | RT or X |
+| Secondary weapon | X | LT |
+| Cycle unlocked secondary weapons | V | D-pad Right |
+| Evasive roll | C | B |
+| Garage | U | Y |
+| Pause | Esc | Start |
+| Diagnostics | F3 | View |
+
+The game uses standard Gamepad API mappings. Actual hardware compatibility and controller feel remain subject to manual testing.
+
+## Technical architecture and project status
+
+Three.js r180, native ES modules, WebGL 2, Web Audio, Gamepad API and a minimal Node.js build pipeline. Chrome/Edge Manifest V3 extension pages use locally bundled assets; no host permissions or game account are required. Core gameplay does not require an internet connection after installation.
+
+The active simulation is bounded: 24 combat fighters (including up to 6 allies), 4 civilian spacecraft, 2 capital ships, 3 stations, 180 asteroids, 253 targetable rock fragments, 128 player shots and 96 NPC projectiles. These are design caps, not measured device-memory usage.
+
+**Verified v0.0.13 baseline:** 44/44 unit tests, browser gameplay smoke tests, WebGL frame capture, visible-pixel verification and packaging passed in [CI run 47971820022](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/actions/runs/47971820022). The additional screenshots are from [CI run 47974963602](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/actions/runs/47974963602).
+
+The release remains a development preview on an unmerged branch, not a browser-store release. Real-device GPU performance, long-duration memory behavior, physical-controller qualification and final balance remain open. Actions artifacts have a limited retention period; the screenshots in this README are committed files and do not depend on artifact availability.
+
+## Development roadmap
+
+- **Completed through Fleet Wars (v0.0.13):** first flight, combat, garage progression, visual overdrive, fracture fields, physical contacts, orbital structures, heavy weapons, deeper planetary rendering, rival fleets and persistent hangar.
+- **Next proposed milestone — Immersion (v0.0.14):** first-person cockpit with functional instruments, adaptive graphics/frame-rate optimization and multi-stage capital ship destruction. Subsequent work includes distinctive faction art, spatial audio, shield/hull effects and cinematic cameras.
+
+## Documentation
+
+- [Game bible](docs/GAME-BIBLE.md) · [Architecture](docs/ARCHITECTURE.md) · [Design rules](docs/DESIGN-RULES.md)
+- [Asset intake and licensing](docs/ASSET-LICENSES.md) · [Performance and validation](docs/PERFORMANCE.md) · [Browser extension contract](docs/BROWSER-EXTENSION.md)
+- [Fleet Wars implementation](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/blob/feat/first-flight/docs/FLEET-WARS.md) · [Deep Space](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/blob/feat/first-flight/docs/DEEP-SPACE.md) · [Combat Arsenal](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/blob/feat/first-flight/docs/COMBAT-ARSENAL.md) · [Orbital Frontier](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/blob/feat/first-flight/docs/ORBITAL-FRONTIER.md)
+- [Development directives](AGENTS.md) · [Third-party notices](THIRD-PARTY-NOTICES.md)
 
 ## Naming and licensing
 
-The repository is named `StarSurf-BrowserBoy-Advanced`; the working product name is **StarSurf BrowserBoy Advance**. Product naming and the project code license are owner decisions. Public repository visibility does not itself grant redistribution rights. See the asset intake policy before adding external resources.
-
-## Next milestone
-
-v0.0.2 — First Flight: one controllable starship, visually appealing space, a chase camera, keyboard/controller support, locally bundled assets, a runnable web build and a loadable browser extension. See the roadmap for acceptance criteria.
+The repository is named `StarSurf-BrowserBoy-Advanced`; the product name is **StarSurf BrowserBoy Advance**. BrowserBoy is independent of the main StarSurf runtime. Public visibility does not itself grant code redistribution rights; no project-wide code license has been declared. See the asset policy and third-party notices for bundled asset and dependency rights.
