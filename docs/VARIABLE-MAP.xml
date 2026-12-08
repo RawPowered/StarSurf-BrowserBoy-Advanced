@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<variableMap project="StarSurf BrowserBoy Advance" milestone="17B" scope="combat-overdrive">
+  <variable name="FLEET_MODEL_COUNT" value="9" owner="packages/rendering/fleet-style.js" />
+  <variable name="MAX_FLEET_BATCHES" value="6" owner="packages/rendering/fleet-style.js" />
+  <variable name="MAX_FLEET_TRIANGLES" value="16000" owner="packages/rendering/fleet-style.js" />
+  <variable name="SHIELD_RIPPLES" value="3" owner="packages/combat/damage-visual-rules.js" />
+  <variable name="RIPPLE_LIFE" value="0.62" unit="seconds" owner="packages/combat/damage-visual-rules.js" />
+  <variable name="IMPACT_ZONES" value="PORT STARBOARD VENTRAL DORSAL NOSE AFT" owner="packages/combat/damage-visual-rules.js" />
+  <variable name="HullWear.state.zones" value="Float32Array(6)" owner="packages/rendering/combat-damage.js" />
+  <variable name="HullWear.state.loss" value="0..1" owner="packages/combat/damage-visual-rules.js" />
+  <variable name="damageFXTimer" value="0.22" unit="seconds" owner="packages/combat/arena.js" />
+  <variable name="MAX_ENEMIES" value="24" owner="packages/combat/rules.js" />
+  <variable name="MAX_HOSTILE_SHOTS" value="96" owner="packages/combat/rules.js" />
+  <variable name="MAX_SPARKS" value="512" owner="packages/rendering/effects.js" />
+  <variable name="MAX_VAPOR" value="384" owner="packages/rendering/trails.js" />
+</variableMap>

@@ -1,5 +1,5 @@
 # Combat Overdrive v0.0.17 — 17A faction spacecraft
-Status: isolated development candidate; do not treat as a qualified release until CI and manual review.
+Status: 17A CI succeeded on commit 059062aa2440 ([build and artifact](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/actions/runs/48101375435)); 17B isolated candidate awaiting CI and manual review.
 
 ## Scope
 Retain original four Corsair class model names and gameplay stats. Add plate layering, metallic ribs, cooling vents and emissive markings. Aegis receives four new independent hard-surface silhouettes: Sentinel scout, Halberd interceptor, Warden drone and Bulwark gunship. Cold ceramic armor, cobalt chevrons and blue-white exhaust distinguish Aegis from dark industrial Corsair. Civilian cargo pods gain cargo panel framing and service lights. All geometry is original procedural code, no external assets.
@@ -13,5 +13,12 @@ Nine templates, six material batches per template, maximum 16,000 triangles per 
 - Existing 0.0.16 combat, controller abstraction, builder, cockpit and wreck regression gates retained.
 - CI captures the actual staged gameplay renderer plus a nine-hull gallery (Corsair top row, Aegis middle, civilian bottom). Gallery is staged art review, not live gameplay. Manual artistic acceptance, real controller and GPU performance remain outstanding.
 
+## 17B directional shields and progressive hull damage
+- A three-slot additive shield shell shader uses actual swept-hit or contact normal in ship-local coordinates. Impacts expand out from the strike site and expire after .62 seconds, including the final shield-depleting hit; no ripples for hull-only hits. Reduced motion uses a static localized patch and disables HUD flashes. Exterior shell hidden in cockpit, direction and shield/hull readout remains.
+- Six-zone armor wear persists on player and NPC primary armor geometry, with escalating char, scoring and heated cracks. Wear is presentation only, normalized to health and reset on repair/slot reuse. Player modular primary armor included; civilian neutral and capital gameplay unchanged. NPCs still have hull HP only, so misleading NPC shield flashes are removed.
+- Moderate and critical hull damage produces local smoke and critical sparks using existing 384-vapor and 512-spark pools; no extra particle capacity. Maximum one player plus one nearby fighter emission per .22 seconds, reduced motion suppresses emissions.
+- Damage and shield loss, weapon collision, score, NPC credit rules, cooldowns, HP, upgrades and save schema unchanged. Shield/armor GPU geometry reused; a maximum of one active overlay per NPC, multiple primary player assembly overlays, no new per-hit meshes.
+- New pure rule tests and browser regression assert absorption, overflow, direction, rotation, persistence, repair, expiration, bounded hits, reduced motion/cockpit, NPC slot reuse and independent materials. CI captures actual staged damage gameplay, not a playtest. Manual artwork and performance qualification remain.
+
 ## Remaining Combat Overdrive work
-17B directional shields and progressive hull damage; 17C spatial combat audio; 17D expanded explosions/debris; 17E qualification and documentation. P1 decals/stripes/numbering, cinematic camera and targeting; P2 photography. No public release or merge authorized.
+17C spatial combat audio; 17D expanded explosions/debris; 17E qualification and documentation. P1 decals/stripes/numbering, cinematic camera and targeting; P2 photography. No public release or merge authorized.

@@ -1,4 +1,4 @@
-name: Combat Overdrive 17A checks
+name: Combat Overdrive 17B checks
 on:
   push:
     branches: [main, 'feat/**']
@@ -40,6 +40,10 @@ jobs:
         run: node tools/capture-forge.mjs
       - name: Render nine-hull faction gallery
         run: STARSURF_FLEET_CAPTURE=1 npm run visual
+      - name: Render directional damage gameplay
+        run: STARSURF_DAMAGE_CAPTURE=1 npm run visual
+      - name: Verify damage scene pixels
+        run: python3 tools/check-frame.py dist/damage-preview/scene.png
       - name: Package development builds
         run: |
           cd dist/extension
@@ -48,12 +52,13 @@ jobs:
           zip -q -r ../StarSurf-BrowserBoy-Advance-0.0.17-web.zip .
       - uses: actions/upload-artifact@v4
         with:
-          name: StarSurf-Combat-Overdrive-17A-0.0.17
+          name: StarSurf-Combat-Overdrive-17B-0.0.17
           path: |
             dist/*.zip
             dist/preview/gameplay.png
             dist/preview/scene.png
             dist/forge-captures/*.jpg
             dist/faction-preview/*.png
+            dist/damage-preview/*.png
           if-no-files-found: error
           retention-days: 14

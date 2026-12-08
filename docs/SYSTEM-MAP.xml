@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<systemMap project="StarSurf BrowserBoy Advance" milestone="17B" scope="combat-overdrive">
+  <system id="flight" path="packages/engine/game.js" />
+  <system id="contact" path="packages/engine/flight-contact.js" />
+  <system id="weapons" path="packages/combat/weapons.js" />
+  <system id="arena" path="packages/combat/arena.js" />
+  <system id="rules" path="packages/combat/rules.js" />
+  <system id="subsystems" path="packages/combat/arsenal.js" />
+  <system id="visualRules" path="packages/combat/damage-visual-rules.js" />
+  <system id="damageRenderer" path="packages/rendering/combat-damage.js" />
+  <system id="fleet" path="packages/rendering/ship.js" />
+  <system id="fleetStyle" path="packages/rendering/fleet-style.js" />
+  <system id="particles" path="packages/rendering/effects.js" />
+  <system id="vapor" path="packages/rendering/trails.js" />
+  <system id="hud" path="apps/shared/main.js" />
+  <system id="profile" path="packages/progression/profile.js" />
+  <system id="workflow" path=".github/workflows/first-flight.yml" />
+  <link from="flight" to="contact" contract="local collision normal" />
+  <link from="contact" to="arena" contract="actual contact impact zone and direction" />
+  <link from="weapons" to="arena" contract="swept hit point, damage, credit ownership" />
+  <link from="arena" to="rules" contract="authoritative vitals and damage" />
+  <link from="arena" to="subsystems" contract="hull damage only" />
+  <link from="arena" to="visualRules" contract="absorbed shield and actual hull loss" />
+  <link from="arena" to="damageRenderer" contract="local direction, repair and pooled spawn state" />
+  <link from="damageRenderer" to="fleet" contract="shared primary armor geometry" />
+  <link from="arena" to="particles" contract="bounded critical sparks" />
+  <link from="arena" to="vapor" contract="bounded damage vapor" />
+  <link from="flight" to="damageRenderer" contract="interpolated position and orientation, reduced motion, cockpit" />
+  <link from="arena" to="hud" contract="direction and shield/hull damage readout" />
+  <link from="flight" to="profile" contract="existing save and upgrade schema unchanged" />
+  <link from="workflow" to="flight" contract="unit, WebGL, gameplay and gallery capture gates" />
+</systemMap>

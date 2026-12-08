@@ -32,9 +32,13 @@ The verified WebGL renderer showcase demonstrates the faction combat environment
 
 Buy ships, unlock heavy weapons and upgrade your systems with locally saved credits. [Keyboard-driven screenshot capture workflow](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/actions/runs/47974963602).
 
-## Combat Overdrive 17A — v0.0.17 candidate
+## Combat Overdrive 17A — v0.0.17 verified in CI
 
-This development slice adds four unique Aegis hulls, higher-detail Corsair models and a reinforced civilian cargo hauler. Existing gameplay caps, hitboxes, HP, saves and input contracts are unchanged. See [engineering notes and qualification gates](docs/COMBAT-OVERDRIVE.md). Immersion remains the last previously verified build until candidate CI completes.
+This development slice adds four unique Aegis hulls, higher-detail Corsair models and a reinforced civilian cargo hauler. Existing gameplay caps, hitboxes, HP, saves and input contracts are unchanged. See [engineering notes and qualification gates](docs/COMBAT-OVERDRIVE.md). [17A automated verification and package](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/actions/runs/48101375435) passed. [Download 17A](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/actions/runs/48101375435/artifacts/16185949295). 17B is the current isolated candidate; qualification pending.
+
+## Combat Overdrive 17B — directional damage candidate
+
+Ship-local shield ripples, six-zone hull scarring and health-linked smoke/sparks use existing damage events and particle pools. Existing combat mechanics remain unchanged. See [engineering notes](docs/COMBAT-OVERDRIVE.md).
 
 ## Immersion — v0.0.16
 
@@ -160,8 +164,9 @@ The release remains a development preview on an unmerged branch, not a browser-s
 - **Completed in Ship Forge (v0.0.14):** improved controls, optional haptics, adaptive battle pacing and persistent wing/paint customization.
 - **Completed in Ship Forge II (v0.0.15):** eight purchasable modular assemblies, live performance tradeoffs, six RGB paint channels, four finishes, custom exhaust effects and three presets per hull.
 - **Completed in Immersion (v0.0.16):** first-person cockpit with functional instruments, adaptive graphics, capital fleet clashes and multi-stage capital ship destruction.
-- **Combat Overdrive 17A (v0.0.17 candidate):** [faction spacecraft art and visual regression contract](docs/COMBAT-OVERDRIVE.md). Nine locally authored hull models; no change to combat rules. Candidate CI and manual artistic approval are required before declaring the pass verified.
-- **Next P0 passes:** directional shield impacts, progressive hull damage, spatial combat audio and advanced explosions/debris. Decals, cinematic camera, targeting and photography follow.
+- **Combat Overdrive 17A (v0.0.17, CI passed):** [faction spacecraft art and visual regression contract](docs/COMBAT-OVERDRIVE.md). Nine locally authored hull models; no change to combat rules. Manual artistic and physical GPU approval remain outstanding.
+- **Combat Overdrive 17B (candidate):** directional shields, progressive damage visuals and bounded damage vapor/sparks.
+- **Next P0 passes:** spatial combat audio and advanced explosions/debris. Decals, cinematic camera, targeting and photography follow.
 
 ## Documentation
 
