@@ -4,7 +4,7 @@
 
 A standalone, lighthearted 3D arcade space shooter for browsers and browser extensions. Fly through apparently endless space, destroy asteroids, battle enemies and swarms, earn credits, and upgrade your ship. No missions, lengthy introductions, complex NPCs, or account required.
 
-**Status:** v0.0.12 Deep Space (development preview). Source is ready for build and review; see CI and manual test gates before calling it qualified.
+**Status:** v0.0.13 Fleet Wars (development preview). Source is ready for build and review; see CI and manual test gates before calling it qualified.
 
 ## Project contract
 
@@ -39,7 +39,7 @@ The repository is named `StarSurf-BrowserBoy-Advanced`; the working product name
 
 ## Next milestone
 
-[Deep Space](docs/DEEP-SPACE.md) upgrades the procedural world renderer with distinct mineral asteroids, microrelief, detailed modular structures, terrain, cloud shells, atmospheric scattering approximations and shadowed rings.
+[Fleet Wars](docs/FLEET-WARS.md) adds independent Corsair/Aegis combat, capital escorts and three selectable player hulls with persistent ownership and distinct handling.
 
 ## Run the candidate
 

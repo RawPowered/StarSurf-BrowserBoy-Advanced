@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "StarSurf BrowserBoy Advance",
-  "version": "0.0.12",
-  "description": "Instant arcade starship flight. Deep Space development preview.",
+  "version": "0.0.13",
+  "description": "Instant arcade starship flight. Fleet Wars development preview.",
   "chrome_url_overrides": {
     "newtab": "index.html"
   },

@@ -1,4 +1,4 @@
-name: Deep Space checks
+name: Fleet Wars checks
 on:
   push:
     branches: [main, 'feat/**']
@@ -39,12 +39,12 @@ jobs:
       - name: Package development builds
         run: |
           cd dist/extension
-          zip -q -r ../StarSurf-BrowserBoy-Advance-0.0.12-extension.zip .
+          zip -q -r ../StarSurf-BrowserBoy-Advance-0.0.13-extension.zip .
           cd ../web
-          zip -q -r ../StarSurf-BrowserBoy-Advance-0.0.12-web.zip .
+          zip -q -r ../StarSurf-BrowserBoy-Advance-0.0.13-web.zip .
       - uses: actions/upload-artifact@v4
         with:
-          name: StarSurf-Deep-Space-0.0.12
+          name: StarSurf-Fleet-Wars-0.0.13
           path: |
             dist/*.zip
             dist/preview/gameplay.png
