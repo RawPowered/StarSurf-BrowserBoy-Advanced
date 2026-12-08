@@ -4,7 +4,7 @@
 
 A standalone, lighthearted 3D arcade space shooter built for browsers and browser extensions. Fly through seemingly endless space, blast asteroids, fight rival fleets, collect credits and build your hangar. No missions, accounts, lengthy introductions or complicated campaigns.
 
-**Current playable development preview: v0.0.13 — Fleet Wars.**
+**Development candidate: v0.0.14 — Ship Forge.** The last verified downloadable preview is v0.0.13 Fleet Wars (links and screenshots below).
 
 [Download the latest verified build](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/actions/runs/47971820022/artifacts/16127408670) · [Playable source branch](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/tree/feat/first-flight) · [Build and test results](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/actions/runs/47971820022) · [Development pull request](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/pull/1)
 
@@ -31,6 +31,10 @@ The verified WebGL renderer showcase demonstrates the faction combat environment
 ![Actual garage interface with three ship choices, saved credits and upgrade cards](docs/screenshots/starship-garage.jpg)
 
 Buy ships, unlock heavy weapons and upgrade your systems with locally saved credits. [Keyboard-driven screenshot capture workflow](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/actions/runs/47974963602).
+
+## Ship Forge development candidate
+
+[Ship Forge design and implementation](docs/SHIP-FORGE.md) adds calibrated controller response, optional event-driven haptics, adaptive battle pacing, and a modular ship builder with independently painted parts and a live 3D preview. This candidate requires its own passing release workflow.
 
 ## What you can play today
 
