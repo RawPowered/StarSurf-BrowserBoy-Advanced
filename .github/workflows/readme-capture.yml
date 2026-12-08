@@ -1,0 +1,27 @@
+name: Fleet Wars README screenshots
+on:
+  push:
+    branches: ['docs/readme-capture-013']
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run build
+      - name: Capture actual keyboard-driven flight and garage
+        run: node tools/capture-readme.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fleet-wars-readme-captures
+          path: dist/readme-captures/*.jpg
+          if-no-files-found: error
