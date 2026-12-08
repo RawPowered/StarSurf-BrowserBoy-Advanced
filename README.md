@@ -4,9 +4,9 @@
 
 A standalone, lighthearted 3D arcade space shooter built for browsers and browser extensions. Fly through seemingly endless space, blast asteroids, fight rival fleets, collect credits and build your hangar. No missions, accounts, lengthy introductions or complicated campaigns.
 
-**Development candidate: v0.0.16 — Immersion.** The most recent verified package is v0.0.15 Ship Forge II.
+**Current verified development preview: v0.0.16 — Immersion.**
 
-[Download Ship Forge II v0.0.15](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/actions/runs/47998432385/artifacts/16139732969) · [Playable source branch](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/tree/feat/first-flight) · [Build and test results](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/actions/runs/47997548638) · [Development pull request](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/pull/1)
+[Download Immersion v0.0.16](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/actions/runs/48002124982/artifacts/16142156704) · [Playable source branch](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/tree/feat/first-flight) · [Build and test results](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/actions/runs/48002124982) · [Development pull request](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/pull/1)
 
 ![Actual Fleet Wars gameplay: Vanguard-X flying through a belt near a ringed planet and orbital station, with the flight HUD](docs/screenshots/flight-and-fire.jpg)
 
@@ -32,9 +32,11 @@ The verified WebGL renderer showcase demonstrates the faction combat environment
 
 Buy ships, unlock heavy weapons and upgrade your systems with locally saved credits. [Keyboard-driven screenshot capture workflow](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/actions/runs/47974963602).
 
-## Immersion — development candidate
+## Immersion — v0.0.16
 
-[Immersion engineering notes](docs/IMMERSION.md): first-person cockpit, live flight instruments, capital fleet clashes and detached module wrecks, four-stage destruction and adaptive graphics. Candidate requires passing release workflow.
+[Immersion engineering notes](docs/IMMERSION.md): first-person cockpit, live flight instruments, capital fleet clashes and detached module wrecks, four-stage destruction and adaptive graphics. [Release verification](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/actions/runs/48002124982): 58/58 tests, browser cockpit and fleet regressions, staged renderer capture, all three builder layout gates at 1280 × 720 and package creation passed.
+
+![Actual staged Immersion game renderer](docs/screenshots/immersion-scene.png)
 
 ## Ship Forge II — v0.0.15
 
@@ -42,7 +44,7 @@ Buy ships, unlock heavy weapons and upgrade your systems with locally saved cred
 
 ![Actual staged Ship Forge II game renderer: custom hull, ion exhaust and matching wakes](docs/screenshots/ship-forge-ii-scene.png)
 
-The following UI captures show the verified initial builder before the compact desktop CSS follow-up.
+The following actual UI captures show the compact desktop builder in the verified Immersion workflow.
 
 ![forge components — actual browser capture](docs/screenshots/forge-components.jpg)
 
@@ -50,7 +52,7 @@ The following UI captures show the verified initial builder before the compact d
 
 ![forge presets — actual browser capture](docs/screenshots/forge-presets.jpg)
 
-A compact desktop layout follow-up is committed; [its validation status](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/actions/runs/47998066137) is separate from the verified download above.
+The compact desktop layout passed with zero horizontal and vertical overflow across all three tested categories at 1280 × 720.
 
 ## Ship Forge — v0.0.14
 
@@ -95,8 +97,8 @@ Base statistics before upgrades. Owned ships can be selected for the next run wi
 
 ### Chrome / Edge extension
 
-1. Download the [verified Ship Forge II artifact](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/actions/runs/47998432385/artifacts/16139732969) (GitHub sign-in may be required).
-2. Extract the outer artifact ZIP, then extract `StarSurf-BrowserBoy-Advance-0.0.15-extension.zip` into a permanent folder.
+1. Download the [verified Immersion artifact](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/actions/runs/48002124982/artifacts/16142156704) (GitHub sign-in may be required).
+2. Extract the outer artifact ZIP, then extract `StarSurf-BrowserBoy-Advance-0.0.16-extension.zip` into a permanent folder.
 3. Open `chrome://extensions` or `edge://extensions`, enable Developer mode and choose **Load unpacked**.
 4. Select the extracted folder containing `manifest.json`. Open a new tab and select **Launch starship**.
 
@@ -133,6 +135,7 @@ Open `http://127.0.0.1:4173` for the standalone game. The build produces `dist/w
 | Evasive roll | C | B |
 | Garage | U | Y |
 | Pause | Esc | Start |
+| Toggle cockpit / chase camera | B | D-pad Up |
 | Diagnostics | F3 | View |
 
 The game uses standard Gamepad API mappings. Actual hardware compatibility and controller feel remain subject to manual testing.
@@ -152,7 +155,8 @@ The release remains a development preview on an unmerged branch, not a browser-s
 - **Completed through Fleet Wars (v0.0.13):** first flight, combat, garage progression, visual overdrive, fracture fields, physical contacts, orbital structures, heavy weapons, deeper planetary rendering, rival fleets and persistent hangar.
 - **Completed in Ship Forge (v0.0.14):** improved controls, optional haptics, adaptive battle pacing and persistent wing/paint customization.
 - **Completed in Ship Forge II (v0.0.15):** eight purchasable modular assemblies, live performance tradeoffs, six RGB paint channels, four finishes, custom exhaust effects and three presets per hull.
-- **Next proposed milestone — Immersion:** first-person cockpit with functional instruments, adaptive graphics/frame-rate optimization and multi-stage capital ship destruction. Subsequent work includes distinctive faction art, spatial audio, shield/hull effects and cinematic cameras.
+- **Completed in Immersion (v0.0.16):** first-person cockpit with functional instruments, adaptive graphics, capital fleet clashes and multi-stage capital ship destruction.
+- **Next proposed milestone:** distinctive faction art, spatial audio, shield/hull effects, decals and cinematic cameras.
 
 ## Documentation
 
