@@ -8,16 +8,18 @@ export const UPGRADES=Object.freeze([
  {id:'armor',name:'Hull reinforcement',desc:'Increase maximum hull integrity.',base:120,unit:'hull',bonus:25},
  {id:'engine',name:'Afterburner',desc:'Increase cruise, throttle and boost speed.',base:150,unit:'speed',bonus:12},
  {id:'magnet',name:'Credit collector',desc:'Collect credit pickups from farther away.',base:90,unit:'range',bonus:25},
- {id:'recharge',name:'Shield recycler',desc:'Increase shield recharge per second.',base:140,unit:'recharge',bonus:20}
+ {id:'recharge',name:'Shield recycler',desc:'Increase shield recharge per second.',base:140,unit:'recharge',bonus:20},
+ {id:'rail',name:'Rail Lance',desc:'Unlock a precise, ultra-fast heavy kinetic shot. Cycle with V / D-pad Right.',base:450,unit:'165 base damage',bonus:0,max:1,weapon:true},
+ {id:'siege',name:'Siege Torpedo',desc:'Unlock a slow, devastating homing torpedo for armor and rock. Cycle with V / D-pad Right.',base:850,unit:'240 base damage',bonus:0,max:1,weapon:true}
 ].map(Object.freeze));
 const valid=(v,max=MAX_CREDITS)=>Number.isSafeInteger(v)&&v>=0&&v<=max;
 const bounded=n=>Math.min(MAX_CREDITS,Math.max(0,Math.floor(n)));
 export function freshProfile(){return {schema:1,revision:0,credits:100,lifetimeCredits:0,bestScore:0,levels:Object.fromEntries(UPGRADES.map(u=>[u.id,0]))};}
-export function decodeProfile(raw){if(raw===null)return freshProfile();const p=JSON.parse(raw);if(!p||p.schema!==1||!valid(p.revision,Number.MAX_SAFE_INTEGER)||!valid(p.credits)||!valid(p.lifetimeCredits)||!valid(p.bestScore)||!p.levels||UPGRADES.some(u=>!valid(p.levels[u.id],MAX_LEVEL)))throw Error('Saved profile is invalid or unsupported; it has not been overwritten.');return {schema:1,revision:p.revision,credits:p.credits,lifetimeCredits:p.lifetimeCredits,bestScore:p.bestScore,levels:Object.fromEntries(UPGRADES.map(u=>[u.id,p.levels[u.id]]))};}
-export function upgradeCost(id,level){const u=UPGRADES.find(u=>u.id===id);if(!u||!valid(level,MAX_LEVEL)||level===MAX_LEVEL)return null;return Math.round(u.base*Math.pow(1.65,level)/5)*5;}
-export function purchase(profile,id){const level=profile.levels[id],cost=upgradeCost(id,level);if(cost===null)return {ok:false,reason:'MAX LEVEL OR UNKNOWN UPGRADE',profile};if(profile.credits<cost)return {ok:false,reason:'NOT ENOUGH CREDITS',profile};return {ok:true,cost,profile:{...profile,revision:profile.revision+1,credits:profile.credits-cost,levels:{...profile.levels,[id]:level+1}}};}
+export function decodeProfile(raw){if(raw===null)return freshProfile();const p=JSON.parse(raw);if(!p||p.schema!==1||!valid(p.revision,Number.MAX_SAFE_INTEGER)||!valid(p.credits)||!valid(p.lifetimeCredits)||!valid(p.bestScore)||!p.levels||UPGRADES.some(u=>!valid(u.weapon&&p.levels[u.id]===undefined?0:p.levels[u.id],u.max??MAX_LEVEL)))throw Error('Saved profile is invalid or unsupported; it has not been overwritten.');return {schema:1,revision:p.revision,credits:p.credits,lifetimeCredits:p.lifetimeCredits,bestScore:p.bestScore,levels:Object.fromEntries(UPGRADES.map(u=>[u.id,p.levels[u.id]??0]))};}
+export function upgradeCost(id,level){const u=UPGRADES.find(u=>u.id===id);if(!u||!valid(level,u.max??MAX_LEVEL)||level===(u.max??MAX_LEVEL))return null;return Math.round(u.base*Math.pow(1.65,level)/5)*5;}
+export function purchase(profile,id){const level=profile.levels[id]??0,cost=upgradeCost(id,level);if(cost===null)return {ok:false,reason:'MAX LEVEL OR UNKNOWN UPGRADE',profile};if(profile.credits<cost)return {ok:false,reason:'NOT ENOUGH CREDITS',profile};return {ok:true,cost,profile:{...profile,revision:profile.revision+1,credits:profile.credits-cost,levels:{...profile.levels,[id]:level+1}}};}
 export function bankRun(profile,creditDelta,score){if(!valid(creditDelta)||!valid(score))throw Error('Invalid run settlement');if(!creditDelta&&score<=profile.bestScore)return profile;return {...profile,revision:profile.revision+1,credits:bounded(profile.credits+creditDelta),lifetimeCredits:bounded(profile.lifetimeCredits+creditDelta),bestScore:Math.max(profile.bestScore,score)};}
-export function deriveStats(profile=freshProfile()){const l=profile.levels;return {damage:1+l.cannon*.18,cooldown:1/(1+l.cycle*.12),maxShield:100+l.shield*25,maxHull:100+l.armor*25,speed:1+l.engine*.12,magnet:210*(1+l.magnet*.25),recharge:11*(1+l.recharge*.20)};}
+export function deriveStats(profile=freshProfile()){const l=profile.levels;return {damage:1+l.cannon*.18,cooldown:1/(1+l.cycle*.12),maxShield:100+l.shield*25,maxHull:100+l.armor*25,speed:1+l.engine*.12,magnet:210*(1+l.magnet*.25),recharge:11*(1+l.recharge*.20),rail:l.rail===1,siege:l.siege===1};}
 export class ProfileStore{
  constructor(storage){this.storage=storage;}
  read(){return decodeProfile(this.storage.getItem(PROFILE_KEY));}
