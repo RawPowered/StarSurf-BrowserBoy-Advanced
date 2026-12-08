@@ -4,9 +4,9 @@
 
 A standalone, lighthearted 3D arcade space shooter built for browsers and browser extensions. Fly through seemingly endless space, blast asteroids, fight rival fleets, collect credits and build your hangar. No missions, accounts, lengthy introductions or complicated campaigns.
 
-**Current verified development preview: v0.0.15 — Ship Forge II.**
+**Development candidate: v0.0.16 — Immersion.** The most recent verified package is v0.0.15 Ship Forge II.
 
-[Download Ship Forge II v0.0.15](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/actions/runs/47997548638/artifacts/16138909062) · [Playable source branch](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/tree/feat/first-flight) · [Build and test results](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/actions/runs/47997548638) · [Development pull request](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/pull/1)
+[Download Ship Forge II v0.0.15](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/actions/runs/47998432385/artifacts/16139732969) · [Playable source branch](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/tree/feat/first-flight) · [Build and test results](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/actions/runs/47997548638) · [Development pull request](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/pull/1)
 
 ![Actual Fleet Wars gameplay: Vanguard-X flying through a belt near a ringed planet and orbital station, with the flight HUD](docs/screenshots/flight-and-fire.jpg)
 
@@ -31,6 +31,10 @@ The verified WebGL renderer showcase demonstrates the faction combat environment
 ![Actual garage interface with three ship choices, saved credits and upgrade cards](docs/screenshots/starship-garage.jpg)
 
 Buy ships, unlock heavy weapons and upgrade your systems with locally saved credits. [Keyboard-driven screenshot capture workflow](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/actions/runs/47974963602).
+
+## Immersion — development candidate
+
+[Immersion engineering notes](docs/IMMERSION.md): first-person cockpit, live flight instruments, capital fleet clashes and detached module wrecks, four-stage destruction and adaptive graphics. Candidate requires passing release workflow.
 
 ## Ship Forge II — v0.0.15
 
@@ -91,7 +95,7 @@ Base statistics before upgrades. Owned ships can be selected for the next run wi
 
 ### Chrome / Edge extension
 
-1. Download the [verified Ship Forge II artifact](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/actions/runs/47997548638/artifacts/16138909062) (GitHub sign-in may be required).
+1. Download the [verified Ship Forge II artifact](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/actions/runs/47998432385/artifacts/16139732969) (GitHub sign-in may be required).
 2. Extract the outer artifact ZIP, then extract `StarSurf-BrowserBoy-Advance-0.0.15-extension.zip` into a permanent folder.
 3. Open `chrome://extensions` or `edge://extensions`, enable Developer mode and choose **Load unpacked**.
 4. Select the extracted folder containing `manifest.json`. Open a new tab and select **Launch starship**.

@@ -1,4 +1,4 @@
-name: Ship Forge II checks
+name: Immersion checks
 on:
   push:
     branches: [main, 'feat/**']
@@ -41,12 +41,12 @@ jobs:
       - name: Package development builds
         run: |
           cd dist/extension
-          zip -q -r ../StarSurf-BrowserBoy-Advance-0.0.15-extension.zip .
+          zip -q -r ../StarSurf-BrowserBoy-Advance-0.0.16-extension.zip .
           cd ../web
-          zip -q -r ../StarSurf-BrowserBoy-Advance-0.0.15-web.zip .
+          zip -q -r ../StarSurf-BrowserBoy-Advance-0.0.16-web.zip .
       - uses: actions/upload-artifact@v4
         with:
-          name: StarSurf-Ship-Forge-II-0.0.15
+          name: StarSurf-Immersion-0.0.16
           path: |
             dist/*.zip
             dist/preview/gameplay.png
