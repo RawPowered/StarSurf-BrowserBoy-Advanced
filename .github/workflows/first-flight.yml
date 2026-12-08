@@ -36,6 +36,8 @@ jobs:
           PY
       - name: Verify visible gameplay pixels
         run: python3 tools/check-frame.py dist/preview/scene.png
+      - name: Verify full builder interaction and desktop layout
+        run: node tools/capture-forge.mjs
       - name: Package development builds
         run: |
           cd dist/extension
@@ -49,5 +51,6 @@ jobs:
             dist/*.zip
             dist/preview/gameplay.png
             dist/preview/scene.png
+            dist/forge-captures/*.jpg
           if-no-files-found: error
           retention-days: 14
