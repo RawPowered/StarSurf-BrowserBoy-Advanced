@@ -36,7 +36,7 @@
   <link from="weapons" to="audio" contract="weapon signatures, positional rock and fighter explosions" />
   <link from="arena" to="audio" contract="faction fire, close pass, local shield absorption and hull damage" />
   <link from="structures" to="audio" contract="metal impact, module and capital blast" />
-  <link from="audio" to="audioDesign" contract="deterministic sample bank, stereo and bounded voice admission" />
+  <link from="audio" to="audioDesign" contract="deterministic sample bank, stereo, reserved voice admission, preemption and disposal" />
   <link from="hud" to="audio" contract="mute, user activation, pause and engine update" />
   <link from="workflow" to="audio" contract="real OfflineAudioContext stereo render" />
 </systemMap>

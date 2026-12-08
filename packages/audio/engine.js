@@ -17,14 +17,14 @@ export class EngineAudio{
    this.osc.connect(this.low).connect(this.gain);this.sub.connect(this.subGain).connect(this.gain);this.gain.connect(this.master);this.osc.start();this.sub.start();
   }
   await this.ctx.resume();if(generation!==this.generation||!this.enabled){if(!this.enabled||this.paused)await this.ctx.suspend();}
- }catch{/* Missing or blocked audio must not stop flight. */}}
+ }catch{/* Missing or blocked audio must not stop flight. */if(generation===this.generation)this.paused=true;}}
  setListener(position,orientation){if(Array.isArray(position)&&position.length===3&&position.every(Number.isFinite))this.listener.position=position.slice();if(Array.isArray(orientation)&&orientation.length===4&&orientation.every(Number.isFinite))this.listener.orientation=orientation.slice();}
  update(speed,active,boost=false,damaged=false){if(!this.ctx||!this.gain)return;const t=this.ctx.currentTime,s=Number.isFinite(speed)?Math.max(0,Math.min(1000,speed)):0;this.osc.frequency.setTargetAtTime(31+s*.135+(boost?15:0),t,.08);this.sub.frequency.setTargetAtTime(23+s*.067+(boost?8:0),t,.10);this.low.frequency.setTargetAtTime((damaged?83:118)+s*.85+(boost?180:0),t,.12);this.gain.gain.setTargetAtTime(active&&this.enabled&&!this.paused?(boost?.063:.035):0,t,.055);}
  release(voice){if(!this.active.delete(voice))return;voice.source.onended=null;for(const node of voice.nodes){try{node.disconnect();}catch{}}this.voices=this.active.size;}
  effect(type,event={}){
   if(!this.enabled||this.paused||!this.ctx||this.ctx.state!=='running'||!this.bank)return false;
   const key=this.bank.has(type)?type:'metal',spec=soundSpec(key),cue=spatialCue(event,this.listener);if(cue.gain<.008)return false;
-  if(!canAdmit(this.active.size,spec.priority)){const lower=spec.priority===3?[...this.active].find(v=>v.priority<3):null;if(!lower){this.dropped++;return false;}this.release(lower);try{lower.source.stop();}catch{}}
+  if(!canAdmit(this.active.size,spec.priority)){const lower=spec.priority===3?[...this.active].reduce((best,v)=>v.priority<3&&(!best||v.priority<best.priority)?v:best,null):null;if(!lower){this.dropped++;return false;}this.release(lower);try{lower.source.stop();}catch{}}
   if(this.active.size>=MAX_VOICES){this.dropped++;return false;}
   try{const voice=connectVoice(this.ctx,this.bank.get(key),this.master,cue,spec.gain);voice.priority=spec.priority;this.active.add(voice);this.voices=this.active.size;this.peakVoices=Math.max(this.peakVoices,this.voices);voice.source.onended=()=>this.release(voice);try{voice.source.start();}catch(e){this.release(voice);return false;}this.played++;return true;}catch{return false;}
  }

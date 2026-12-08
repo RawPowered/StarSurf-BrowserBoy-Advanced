@@ -47,5 +47,5 @@ export function synthesize(type,rate=SAMPLE_RATE){
   const value=(body*flutter+noise*Math.exp(-u*34)*.20)*attack*tail*Math.min(1,(n-1-i)/96);
   out[i]=value;peak=Math.max(peak,Math.abs(value));
  }
- if(peak>0)for(let i=0;i<n;i++)out[i]*=.78/peak;return out;
+ if(peak>0)for(let i=0;i<n;i++)out[i]*=.78/peak;out[0]=out[n-1]=0;return out;
 }

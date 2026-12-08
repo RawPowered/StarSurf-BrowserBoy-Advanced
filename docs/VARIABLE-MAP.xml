@@ -19,6 +19,7 @@
   <variable name="RESERVED_VOICES" value="4" owner="packages/audio/sound-design.js" />
   <variable name="AUDIO_RANGE" value="1250" owner="packages/audio/sound-design.js" />
   <variable name="SOUND_SPECS" value="16 signatures" owner="packages/audio/sound-design.js" />
+  <variable name="EngineAudio.active" value="Set, maximum 16 transient voices" owner="packages/audio/engine.js" />
   <variable name="EngineAudio.listener" value="position[3],orientation[4]" owner="packages/audio/engine.js" />
   <variable name="bolt.flybyPlayed" value="boolean, reset on spawn" owner="packages/combat/arena.js" />
 </variableMap>

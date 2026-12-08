@@ -25,7 +25,7 @@ Sixteen deterministic synthesized sound signatures: pulse, missile, rail, siege,
 - Ship-relative listener pose before contact and after rebase; world-space events use stereo pan, attenuation and rear/distance filtering, local player impacts use real direction. This is directional stereo, not HRTF or physical Doppler.
 - Dual-layer engine with speed, boost and impairment filtering; shared compressor; 24 kHz original mono sample bank under 1 MiB; 16 event voices maximum, four reserved from incidental sounds; critical shield/hull can replace lower-priority voices. Pause cancels active sources and suspends context. Existing mute/user activation retained.
 - No external assets, network, permissions, save changes or combat rules changes. One near-pass cue per eligible hostile bolt life.
-- Sample bank, direction, rebase, admission and near-pass unit checks; gameplay sound-event routing; real offline stereo audio render; inherited browser and capture gates. Physical headphones, real device performance and human listening review remain pending.
+- Sample bank, direction, rebase, admission, runtime preemption/cleanup and near-pass unit checks; gameplay sound-event routing; real offline stereo audio render; inherited browser and capture gates. Physical headphones, real device performance and human listening review remain pending.
 
 ## Remaining Combat Overdrive work
 17D expanded explosions/debris; 17E qualification and documentation. P1 decals/stripes/numbering, cinematic camera and targeting; P2 photography. No public release or merge authorized.
