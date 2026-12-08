@@ -10,7 +10,8 @@ import {FlightEffects} from '../rendering/effects.js';
 import {createShip,loadFleet} from '../rendering/ship.js';
 import {deriveStats} from '../progression/profile.js';
 import {systemModifiers,createSystems} from '../combat/arsenal.js';
-import {upgradeVitals} from '../combat/rules.js';
+import {fleetIndex,FLEET_MODEL_COUNT,MAX_FLEET_BATCHES,MAX_FLEET_TRIANGLES} from '../rendering/fleet-style.js';
+import {upgradeVitals,CLASSES} from '../combat/rules.js';
 import {CELL,FixedClock,flightSpeed,rebase,damp,renderAlpha} from './core.js';
 import {Weapons} from '../combat/weapons.js';
 import {Arena} from '../combat/arena.js';
@@ -116,6 +117,37 @@ export class Game{
   for(const b of a.bolts)b.life=0;for(let i=0;i<MAX_ALLIES;i++)a.spawnAt(0,new T.Vector3(200+i*40,0,-300),false,AEGIS);const factionBound=a.allyCount===MAX_ALLIES&&a.spawnAt(0,new T.Vector3(0,0,-500),false,AEGIS)===null&&a.count<=24&&a.bolts.length===96;
   const alliedRadar=a.radar(p,q).filter(x=>x.faction===AEGIS).length===MAX_ALLIES;for(const e of a.enemies)a.despawn(e);
   a.spawnAt(0,new T.Vector3(0,0,-350));a.fleetTimer=0;a.update(1/60,p,q,w);const organicPatrol=a.allyCount===2;for(const e of a.enemies)a.despawn(e);for(const b of a.bolts)b.life=0;Object.assign(a.vitals,v);Object.assign(a.systems,oldSystems);this.world.planets.forEach((o,i)=>o.descriptor=oldPlanets[i]);return {npcInitiated,npcDamage,npcKill,reciprocal,aimProtected,playerSafe,friendlyFireSafe,escortsAssigned,formationMoves,escortRelease,npcCapital,factionBound,alliedRadar,organicPatrol,factionKills:a.factionKills-factionBefore};
+ }
+ debugFactionArt(){
+ const a=this.arena,models=a.fleetModels,stats=models.map(model=>({name:model.name,batches:model.children.length,triangles:model.children.reduce((sum,m)=>sum+(m.geometry.index?.count??m.geometry.attributes.position.count)/3,0)}));
+ const unique=models.length===FLEET_MODEL_COUNT&&new Set(stats.map(s=>s.name)).size===FLEET_MODEL_COUNT;
+ const budgets=stats.every(s=>s.batches===MAX_FLEET_BATCHES&&s.triangles<=MAX_FLEET_TRIANGLES);
+ let bounds=true,swaps=true,shares=true;
+ for(let k=0;k<4;k++){
+  for(const faction of [CORSAIR,AEGIS]){const model=models[fleetIndex(k,faction)],limit=CLASSES[k].radius/CLASSES[k].scale;
+   for(const mesh of model.children){const attr=mesh.geometry.attributes.position;for(let i=0;i<attr.count;i++)if(Math.hypot(attr.getX(i),attr.getY(i),attr.getZ(i))>limit+.001)bounds=false;}
+  }
+  const pos=new T.Vector3(70,0,-150),enemy=a.spawnAt(k,pos,false,CORSAIR),ally=a.spawnAt(k,pos,false,AEGIS);
+  if(!enemy||!ally){swaps=false;shares=false;break;}
+  const oldMesh=enemy.hulls[k].children[0],oldGeometry=oldMesh.geometry;
+  swaps&&=enemy.hulls[k].name!==ally.hulls[k].name&&enemy.hp===ally.hp&&enemy.root.scale.x===ally.root.scale.x&&enemy.hulls.filter(h=>h.visible).length===1&&ally.hulls.filter(h=>h.visible).length===1;
+  a.despawn(enemy);const reused=a.spawnAt(k,pos,false,AEGIS);
+  swaps&&=reused===enemy&&reused.hulls[k].children[0]===oldMesh&&oldMesh.geometry!==oldGeometry;
+  shares&&=reused.hulls[k].children.every((m,j)=>m.geometry===ally.hulls[k].children[j].geometry&&m.material===ally.hulls[k].children[j].material);
+  a.despawn(reused);a.despawn(ally);const restored=a.spawnAt(k,pos,false,CORSAIR);
+  swaps&&=restored===enemy&&restored.hulls[k].children[0].geometry===oldGeometry;a.despawn(restored);
+ }
+ return {unique,budgets,bounds,swaps,shares,stats};
+ }
+ debugFactionVisual(){
+ const stage=new T.Scene();stage.background=new T.Color(0x091522);stage.environment=this.scene.environment;
+ stage.add(new T.HemisphereLight(0xd8edff,0x465268,2.1));
+ const key=new T.DirectionalLight(0xffead5,3.5);key.position.set(-8,15,-6);stage.add(key);
+ const rim=new T.DirectionalLight(0x65c9ff,2);rim.position.set(9,4,8);stage.add(rim);
+ const order=[0,1,2,4,5,6,7,8,3];for(let i=0;i<order.length;i++){const model=this.arena.fleetModels[order[i]].clone(true);model.position.set(i===8?0:(i%4-1.5)*11,0,i===8?10:i<4?-10:0);model.rotation.y=.43;stage.add(model);}
+ const aspect=this.renderer.domElement.width/this.renderer.domElement.height,h=30,w=h*aspect;
+ const camera=new T.OrthographicCamera(-w/2,w/2,h/2,-h/2,.1,180);camera.position.set(0,36,21);camera.lookAt(0,0,0);this.renderer.render(stage,camera);
+ if(this.renderer.info.render.calls<9*MAX_FLEET_BATCHES)throw Error('Faction gallery failed draw-call gate');
  }
  debugImmersion(){
  const a=this.arena,w=this.weapons,sys=this.world.structures,wr=sys.wrecks,p=new T.Vector3(...this.local),q=new T.Quaternion().setFromEuler(new T.Euler(.12,.3,.24)),mode=this.viewMode,quality=this.settings.quality;

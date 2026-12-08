@@ -32,6 +32,10 @@ The verified WebGL renderer showcase demonstrates the faction combat environment
 
 Buy ships, unlock heavy weapons and upgrade your systems with locally saved credits. [Keyboard-driven screenshot capture workflow](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/actions/runs/47974963602).
 
+## Combat Overdrive 17A — v0.0.17 candidate
+
+This development slice adds four unique Aegis hulls, higher-detail Corsair models and a reinforced civilian cargo hauler. Existing gameplay caps, hitboxes, HP, saves and input contracts are unchanged. See [engineering notes and qualification gates](docs/COMBAT-OVERDRIVE.md). Immersion remains the last previously verified build until candidate CI completes.
+
 ## Immersion — v0.0.16
 
 [Immersion engineering notes](docs/IMMERSION.md): first-person cockpit, live flight instruments, capital fleet clashes and detached module wrecks, four-stage destruction and adaptive graphics. [Release verification](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/actions/runs/48002124982): 58/58 tests, browser cockpit and fleet regressions, staged renderer capture, all three builder layout gates at 1280 × 720 and package creation passed.
@@ -156,7 +160,8 @@ The release remains a development preview on an unmerged branch, not a browser-s
 - **Completed in Ship Forge (v0.0.14):** improved controls, optional haptics, adaptive battle pacing and persistent wing/paint customization.
 - **Completed in Ship Forge II (v0.0.15):** eight purchasable modular assemblies, live performance tradeoffs, six RGB paint channels, four finishes, custom exhaust effects and three presets per hull.
 - **Completed in Immersion (v0.0.16):** first-person cockpit with functional instruments, adaptive graphics, capital fleet clashes and multi-stage capital ship destruction.
-- **Next proposed milestone:** distinctive faction art, spatial audio, shield/hull effects, decals and cinematic cameras.
+- **Combat Overdrive 17A (v0.0.17 candidate):** [faction spacecraft art and visual regression contract](docs/COMBAT-OVERDRIVE.md). Nine locally authored hull models; no change to combat rules. Candidate CI and manual artistic approval are required before declaring the pass verified.
+- **Next P0 passes:** directional shield impacts, progressive hull damage, spatial combat audio and advanced explosions/debris. Decals, cinematic camera, targeting and photography follow.
 
 ## Documentation
 

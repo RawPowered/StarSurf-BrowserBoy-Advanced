@@ -1,4 +1,4 @@
-name: Immersion checks
+name: Combat Overdrive 17A checks
 on:
   push:
     branches: [main, 'feat/**']
@@ -38,19 +38,22 @@ jobs:
         run: python3 tools/check-frame.py dist/preview/scene.png
       - name: Verify full builder interaction and desktop layout
         run: node tools/capture-forge.mjs
+      - name: Render nine-hull faction gallery
+        run: STARSURF_FLEET_CAPTURE=1 npm run visual
       - name: Package development builds
         run: |
           cd dist/extension
-          zip -q -r ../StarSurf-BrowserBoy-Advance-0.0.16-extension.zip .
+          zip -q -r ../StarSurf-BrowserBoy-Advance-0.0.17-extension.zip .
           cd ../web
-          zip -q -r ../StarSurf-BrowserBoy-Advance-0.0.16-web.zip .
+          zip -q -r ../StarSurf-BrowserBoy-Advance-0.0.17-web.zip .
       - uses: actions/upload-artifact@v4
         with:
-          name: StarSurf-Immersion-0.0.16
+          name: StarSurf-Combat-Overdrive-17A-0.0.17
           path: |
             dist/*.zip
             dist/preview/gameplay.png
             dist/preview/scene.png
             dist/forge-captures/*.jpg
+            dist/faction-preview/*.png
           if-no-files-found: error
           retention-days: 14

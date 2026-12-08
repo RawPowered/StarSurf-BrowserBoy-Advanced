@@ -4,6 +4,7 @@ import {CORSAIR,AEGIS,CIVILIAN,MAX_ALLIES,ESCORTS_PER_CAPITAL,opposed,playerHost
 import {reinforcementDelay,patrolDelay,attackVector} from './battle-flow.js';
 import {capitalEngagementPlan,engagementOffset} from '../engine/immersion-rules.js';
 import {Navigation} from '../engine/navigation.js';
+import {fleetIndex} from '../rendering/fleet-style.js';
 import {impactZone} from '../engine/contact-rules.js';
 import {CELL,segmentSphere,rng} from '../engine/core.js';
 import {glowSprite} from '../rendering/lighting.js';
@@ -17,8 +18,14 @@ export class Arena {
   const palettes=[...CLASSES.map(c=>c.color),0x74d8ac];
   const lights=palettes.map(color=>new T.MeshBasicMaterial({color}));this.allyLight=new T.MeshBasicMaterial({color:0x63d9ff});
   const base=ship.root.children[0];
+  // Keep all nine templates reachable by scene disposal, even if never spawned.
+  // Hidden templates never contribute render calls. Pooled hull meshes rebind
+  // shared geometry/material references rather than cloning a second fleet.
+  this.fleetModels=fleet??[];this.fleetTemplates=new T.Group();this.fleetTemplates.visible=false;for(const model of this.fleetModels)this.fleetTemplates.add(model);scene.add(this.fleetTemplates);
   const make=(neutral,i)=>{const root=new T.Group(),hulls=(neutral?[fleet?.[3]??base]:[fleet?.[0]??base,fleet?.[1]??base,fleet?.[2]??base,fleet?.[4]??base]).map(model=>model.clone(true));for(const h of hulls)root.add(h);const category=neutral?CLASSES.length:0;
-   const recolor=k=>{hulls.forEach((h,j)=>h.visible=neutral||j===k);beacon.material=lights[k];if(glow)glow.material.color.setHex(palettes[k]);};
+   const recolor=(k,faction=CORSAIR)=>{const selected=neutral?0:k,slot=hulls[selected],model=fleet?.[fleetIndex(k,faction,neutral)]??base;
+    if(slot&&slot.name!==model.name){if(slot.children.length!==model.children.length)throw Error('Faction material batch mismatch');slot.name=model.name;for(let j=0;j<slot.children.length;j++){const target=slot.children[j],source=model.children[j];target.geometry=source.geometry;target.material=source.material;target.name=source.name;}}
+    hulls.forEach((h,j)=>h.visible=neutral||j===selected);beacon.material=lights[k];if(glow)glow.material.color.setHex(palettes[k]);};
    const beacon=new T.Mesh(markerGeo,lights[category]);beacon.position.set(0,.5,3.2);root.add(beacon);const glow=texture?glowSprite(texture,palettes[category],3.1,.65):null;if(glow){glow.position.set(0,.15,3.6);root.add(glow);}
    const shield=new T.Mesh(shellGeo,shieldMat);shield.scale.setScalar(4.8);shield.visible=false;root.add(shield);recolor(category);root.visible=false;scene.add(root);
    return {root,hulls,beacon,glow,shield,recolor,neutral,faction:neutral?CIVILIAN:CORSAIR,escort:null,escortUid:0,escortSlot:0,active:false,p:new T.Vector3(),prev:new T.Vector3(),q:new T.Quaternion(),prevQ:new T.Quaternion(),velocity:new T.Vector3(),hp:0,kind:0,uid:0,cd:0,flash:0,phase:i*1.9,grace:0,squad:0,slot:0,squadStart:0,breakTime:0,navTimer:0,navDirection:new T.Vector3()};};
@@ -34,7 +41,7 @@ export class Arena {
  get neutralCount(){return this.neutrals.reduce((n,e)=>n+Number(e.active),0);}
  get pickupCount(){return this.pickups.reduce((n,p)=>n+Number(p.life>0),0);}
  clearPosition(p,r){for(const planet of this.world.planets){if(planet.descriptor&&p.distanceToSquared(planet.root.position)<(planet.descriptor.r+r+75)**2)return false;}return true;}
- spawnAt(kind,p,neutral=false,faction=CORSAIR){if(!neutral&&faction===AEGIS&&this.allyCount>=MAX_ALLIES)return null;const e=(neutral?this.neutrals:this.enemies).find(e=>!e.active);if(!e)return null;const c=CLASSES[kind]??CLASSES[0];e.kind=kind;e.faction=neutral?CIVILIAN:faction;e.escort=null;e.escortUid=0;e.escortSlot=0;e.uid=++this.uid;e.active=true;e.hp=neutral?1:c.hp;e.p.copy(p);e.prev.copy(p);e.q.identity();e.prevQ.copy(e.q);e.velocity.set(0,0,0);e.squad=0;e.slot=0;e.squadStart=0;e.breakTime=0;e.navTimer=0;e.navDirection.set(0,0,0);e.cd=1.4+this.random()*1.4;e.flash=0;e.grace=.6;e.shield.visible=false;e.recolor(neutral?CLASSES.length:kind);if(e.faction===AEGIS){e.beacon.material=this.allyLight;if(e.glow)e.glow.material.color.setHex(0x63d9ff);}e.root.scale.setScalar(neutral?.84:c.scale);e.root.position.copy(p);e.root.quaternion.copy(e.q);e.root.visible=true;return e;}
+ spawnAt(kind,p,neutral=false,faction=CORSAIR){if(!neutral&&faction===AEGIS&&this.allyCount>=MAX_ALLIES)return null;const e=(neutral?this.neutrals:this.enemies).find(e=>!e.active);if(!e)return null;const c=CLASSES[kind]??CLASSES[0];e.kind=kind;e.faction=neutral?CIVILIAN:faction;e.escort=null;e.escortUid=0;e.escortSlot=0;e.uid=++this.uid;e.active=true;e.hp=neutral?1:c.hp;e.p.copy(p);e.prev.copy(p);e.q.identity();e.prevQ.copy(e.q);e.velocity.set(0,0,0);e.squad=0;e.slot=0;e.squadStart=0;e.breakTime=0;e.navTimer=0;e.navDirection.set(0,0,0);e.cd=1.4+this.random()*1.4;e.flash=0;e.grace=.6;e.shield.visible=false;e.recolor(neutral?CLASSES.length:kind,e.faction);if(e.faction===AEGIS){e.beacon.material=this.allyLight;if(e.glow)e.glow.material.color.setHex(0x63d9ff);}e.root.scale.setScalar(neutral?.84:c.scale);e.root.position.copy(p);e.root.quaternion.copy(e.q);e.root.visible=true;return e;}
  spawnNear(kind,pos,q,neutral=false,formation=0,faction=CORSAIR){for(let i=0;i<8;i++){const side=formation===0?(this.random()<.5?-1:1):Math.sign(formation);this.tmp.set(side*(80+this.random()*180)+formation*28,(this.random()-.5)*140,-(430+this.random()*340)).applyQuaternion(q).add(pos);if(this.clearPosition(this.tmp,40)&&this.nav.clear(this.tmp,18))return this.spawnAt(kind,this.tmp,neutral,faction);}return null;}
  despawn(e){e.active=false;e.root.visible=false;e.shield.visible=false;}
  hit(e,damage,weapons,playerCredit=true){if(!e.active||!Number.isFinite(damage)||damage<=0)return false;if(playerCredit&&!playerHostile(e.faction))return false;e.hp-=damage;e.flash=.2;if(playerCredit)weapons.hits++;else this.factionHits++;if(e.hp>0){weapons.fx?.impact(e.p.x,e.p.y,e.p.z,4);this.onSound?.('hit');return true;}const c=CLASSES[e.kind];this.despawn(e);if(playerCredit){this.kills++;weapons.score+=c.score;this.drop(e.p,c.reward);}else this.factionKills++;weapons.burst(e.p.x,e.p.y,e.p.z,14*c.scale);this.onSound?.('hit');return true;}
