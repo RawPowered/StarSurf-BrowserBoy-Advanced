@@ -1,5 +1,6 @@
 import {FRACTURE_COUNTS,fractureTier} from '../rendering/fracture.js';
-export const ROCK_SCORE=100,ROCK_CREDITS=10,CHUNK_LIFETIME=18;
+export const ROCK_SCORE=100,ROCK_CREDITS=10,CHUNK_LIFETIME=18,ROCK_MISSILE_MULTIPLIER=1.7;
+export const rockWeaponDamage=(type,damage)=>type===1?damage*ROCK_MISSILE_MULTIPLIER:damage;
 export const PRIMARY_CHUNK_SLOTS=5,SECONDARY_CHUNK_SLOTS=3;
 export const MAX_TARGETABLE_CHUNKS=FRACTURE_COUNTS.reduce((a,b)=>a+b,0)*(PRIMARY_CHUNK_SLOTS+2*SECONDARY_CHUNK_SLOTS);
 export function cellHP(radius){return Math.round(radius<13?16+radius*.85:radius<28?25+radius*.90:38+radius*1.05);}

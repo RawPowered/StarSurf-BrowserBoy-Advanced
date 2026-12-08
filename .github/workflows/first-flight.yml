@@ -1,4 +1,4 @@
-name: Strike Forge checks
+name: Fracture Field checks
 on:
   push:
     branches: [main, 'feat/**']
@@ -39,12 +39,12 @@ jobs:
       - name: Package development builds
         run: |
           cd dist/extension
-          zip -q -r ../StarSurf-BrowserBoy-Advance-0.0.7-extension.zip .
+          zip -q -r ../StarSurf-BrowserBoy-Advance-0.0.8-extension.zip .
           cd ../web
-          zip -q -r ../StarSurf-BrowserBoy-Advance-0.0.7-web.zip .
+          zip -q -r ../StarSurf-BrowserBoy-Advance-0.0.8-web.zip .
       - uses: actions/upload-artifact@v4
         with:
-          name: StarSurf-Strike-Forge-0.0.7
+          name: StarSurf-Fracture-Field-0.0.8
           path: |
             dist/*.zip
             dist/preview/gameplay.png
