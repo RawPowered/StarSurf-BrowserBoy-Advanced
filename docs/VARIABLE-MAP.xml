@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<variableMap project="StarSurf BrowserBoy Advance" milestone="17C" scope="combat-overdrive">
+<variableMap project="StarSurf BrowserBoy Advance" milestone="17D" scope="combat-overdrive">
   <variable name="FLEET_MODEL_COUNT" value="9" owner="packages/rendering/fleet-style.js" />
   <variable name="MAX_FLEET_BATCHES" value="6" owner="packages/rendering/fleet-style.js" />
   <variable name="MAX_FLEET_TRIANGLES" value="16000" owner="packages/rendering/fleet-style.js" />
@@ -22,4 +22,13 @@
   <variable name="EngineAudio.active" value="Set, maximum 16 transient voices" owner="packages/audio/engine.js" />
   <variable name="EngineAudio.listener" value="position[3],orientation[4]" owner="packages/audio/engine.js" />
   <variable name="bolt.flybyPlayed" value="boolean, reset on spawn" owner="packages/combat/arena.js" />
+  <variable name="MAX_FIGHTER_WRECKS" value="32" owner="packages/rendering/destruction-rules.js" />
+  <variable name="MAX_FIGHTER_SEQUENCES" value="6" owner="packages/rendering/destruction-rules.js" />
+  <variable name="MAX_WRECK_LIFE" value="6.8" unit="seconds" owner="packages/rendering/destruction-rules.js" />
+  <variable name="BREAKUP_PROFILES.parts" value="5 5 3 7" owner="packages/rendering/destruction-rules.js" />
+  <variable name="BURST_STYLES" value="8 styles" owner="packages/rendering/destruction-rules.js" />
+  <variable name="FighterWrecks.vaporTimer" value="0.18" unit="seconds" owner="packages/rendering/fighter-wrecks.js" />
+  <variable name="MAX_EXPLOSIONS" value="32" owner="packages/rendering/destruction.js" />
+  <variable name="FRAGMENT_SLOTS" value="6" owner="packages/rendering/fracture.js" />
+  <variable name="SHIP_FRAGMENT_VARIANTS" value="3" owner="packages/rendering/fracture.js" />
 </variableMap>

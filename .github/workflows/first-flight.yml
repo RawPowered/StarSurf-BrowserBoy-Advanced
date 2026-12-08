@@ -1,4 +1,4 @@
-name: Combat Overdrive 17C checks
+name: Combat Overdrive 17D checks
 on:
   push:
     branches: [main, 'feat/**']
@@ -46,6 +46,10 @@ jobs:
         run: STARSURF_DAMAGE_CAPTURE=1 npm run visual
       - name: Verify damage scene pixels
         run: python3 tools/check-frame.py dist/damage-preview/scene.png
+      - name: Render advanced destruction gameplay
+        run: STARSURF_DESTRUCTION_CAPTURE=1 npm run visual
+      - name: Verify destruction scene pixels
+        run: python3 tools/check-frame.py dist/destruction-preview/scene.png
       - name: Package development builds
         run: |
           cd dist/extension
@@ -54,7 +58,7 @@ jobs:
           zip -q -r ../StarSurf-BrowserBoy-Advance-0.0.17-web.zip .
       - uses: actions/upload-artifact@v4
         with:
-          name: StarSurf-Combat-Overdrive-17C-0.0.17
+          name: StarSurf-Combat-Overdrive-17D-0.0.17
           path: |
             dist/*.zip
             dist/preview/gameplay.png
@@ -62,5 +66,6 @@ jobs:
             dist/forge-captures/*.jpg
             dist/faction-preview/*.png
             dist/damage-preview/*.png
+            dist/destruction-preview/*.png
           if-no-files-found: error
           retention-days: 14

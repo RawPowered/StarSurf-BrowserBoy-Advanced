@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "StarSurf BrowserBoy Advance",
   "version": "0.0.17",
-  "description": "Instant arcade starship flight. Combat Overdrive 17C development preview.",
+  "description": "Instant arcade starship flight. Combat Overdrive 17D development preview.",
   "chrome_url_overrides": {
     "newtab": "index.html"
   },
