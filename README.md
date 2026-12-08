@@ -4,9 +4,9 @@
 
 A standalone, lighthearted 3D arcade space shooter built for browsers and browser extensions. Fly through seemingly endless space, blast asteroids, fight rival fleets, collect credits and build your hangar. No missions, accounts, lengthy introductions or complicated campaigns.
 
-**Development candidate: v0.0.15 — Ship Forge II.** Last verified downloadable preview: v0.0.14 Ship Forge (links below).
+**Current verified development preview: v0.0.15 — Ship Forge II.**
 
-[Download Ship Forge v0.0.14](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/actions/runs/47986714156/artifacts/16135661102) · [Playable source branch](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/tree/feat/first-flight) · [Build and test results](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/actions/runs/47986714156) · [Development pull request](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/pull/1)
+[Download Ship Forge II v0.0.15](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/actions/runs/47997548638/artifacts/16138909062) · [Playable source branch](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/tree/feat/first-flight) · [Build and test results](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/actions/runs/47997548638) · [Development pull request](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/pull/1)
 
 ![Actual Fleet Wars gameplay: Vanguard-X flying through a belt near a ringed planet and orbital station, with the flight HUD](docs/screenshots/flight-and-fire.jpg)
 
@@ -32,9 +32,21 @@ The verified WebGL renderer showcase demonstrates the faction combat environment
 
 Buy ships, unlock heavy weapons and upgrade your systems with locally saved credits. [Keyboard-driven screenshot capture workflow](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/actions/runs/47974963602).
 
-## Ship Forge II — development candidate
+## Ship Forge II — v0.0.15
 
-[Modular component and customization contract](docs/SHIP-FORGE-II.md): interchangeable drive, cockpit, body and weapon hardpoints; performance tradeoffs; custom RGB/finish channels; per-hull build presets. Candidate requires its own passing release workflow.
+[Modular component and customization contract](docs/SHIP-FORGE-II.md): interchangeable drive, cockpit, body and weapon hardpoints; performance tradeoffs; custom RGB/finish channels; per-hull build presets. The [verified release workflow](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/actions/runs/47997548638) passed all 53 unit tests, browser gameplay regression, rendered-frame verification and ZIP packaging. The [builder interaction test](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/actions/runs/47997782050) exercised actual component purchases, RGB application, finishes and presets.
+
+![Actual staged Ship Forge II game renderer: custom hull, ion exhaust and matching wakes](docs/screenshots/ship-forge-ii-scene.png)
+
+The following UI captures show the verified initial builder before the compact desktop CSS follow-up.
+
+![forge components — actual browser capture](docs/screenshots/forge-components.jpg)
+
+![forge paint — actual browser capture](docs/screenshots/forge-paint.jpg)
+
+![forge presets — actual browser capture](docs/screenshots/forge-presets.jpg)
+
+A compact desktop layout follow-up is committed; [its validation status](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/actions/runs/47998066137) is separate from the verified download above.
 
 ## Ship Forge — v0.0.14
 
@@ -79,8 +91,8 @@ Base statistics before upgrades. Owned ships can be selected for the next run wi
 
 ### Chrome / Edge extension
 
-1. Download the [verified Ship Forge artifact](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/actions/runs/47986714156/artifacts/16135661102) (GitHub sign-in may be required).
-2. Extract the outer artifact ZIP, then extract `StarSurf-BrowserBoy-Advance-0.0.14-extension.zip` into a permanent folder.
+1. Download the [verified Ship Forge II artifact](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/actions/runs/47997548638/artifacts/16138909062) (GitHub sign-in may be required).
+2. Extract the outer artifact ZIP, then extract `StarSurf-BrowserBoy-Advance-0.0.15-extension.zip` into a permanent folder.
 3. Open `chrome://extensions` or `edge://extensions`, enable Developer mode and choose **Load unpacked**.
 4. Select the extracted folder containing `manifest.json`. Open a new tab and select **Launch starship**.
 
@@ -135,6 +147,7 @@ The release remains a development preview on an unmerged branch, not a browser-s
 
 - **Completed through Fleet Wars (v0.0.13):** first flight, combat, garage progression, visual overdrive, fracture fields, physical contacts, orbital structures, heavy weapons, deeper planetary rendering, rival fleets and persistent hangar.
 - **Completed in Ship Forge (v0.0.14):** improved controls, optional haptics, adaptive battle pacing and persistent wing/paint customization.
+- **Completed in Ship Forge II (v0.0.15):** eight purchasable modular assemblies, live performance tradeoffs, six RGB paint channels, four finishes, custom exhaust effects and three presets per hull.
 - **Next proposed milestone — Immersion:** first-person cockpit with functional instruments, adaptive graphics/frame-rate optimization and multi-stage capital ship destruction. Subsequent work includes distinctive faction art, spatial audio, shield/hull effects and cinematic cameras.
 
 ## Documentation
