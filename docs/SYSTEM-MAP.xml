@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<systemMap project="StarSurf BrowserBoy Advance" milestone="17B" scope="combat-overdrive">
+<systemMap project="StarSurf BrowserBoy Advance" milestone="17C" scope="combat-overdrive">
   <system id="flight" path="packages/engine/game.js" />
   <system id="contact" path="packages/engine/flight-contact.js" />
   <system id="weapons" path="packages/combat/weapons.js" />
@@ -12,6 +12,9 @@
   <system id="fleetStyle" path="packages/rendering/fleet-style.js" />
   <system id="particles" path="packages/rendering/effects.js" />
   <system id="vapor" path="packages/rendering/trails.js" />
+  <system id="audio" path="packages/audio/engine.js" />
+  <system id="audioDesign" path="packages/audio/sound-design.js" />
+  <system id="structures" path="packages/rendering/structures.js" />
   <system id="hud" path="apps/shared/main.js" />
   <system id="profile" path="packages/progression/profile.js" />
   <system id="workflow" path=".github/workflows/first-flight.yml" />
@@ -29,4 +32,11 @@
   <link from="arena" to="hud" contract="direction and shield/hull damage readout" />
   <link from="flight" to="profile" contract="existing save and upgrade schema unchanged" />
   <link from="workflow" to="flight" contract="unit, WebGL, gameplay and gallery capture gates" />
+  <link from="flight" to="audio" contract="ship-relative listener pose before contact and after rebase; boost" />
+  <link from="weapons" to="audio" contract="weapon signatures, positional rock and fighter explosions" />
+  <link from="arena" to="audio" contract="faction fire, close pass, local shield absorption and hull damage" />
+  <link from="structures" to="audio" contract="metal impact, module and capital blast" />
+  <link from="audio" to="audioDesign" contract="deterministic sample bank, stereo and bounded voice admission" />
+  <link from="hud" to="audio" contract="mute, user activation, pause and engine update" />
+  <link from="workflow" to="audio" contract="real OfflineAudioContext stereo render" />
 </systemMap>

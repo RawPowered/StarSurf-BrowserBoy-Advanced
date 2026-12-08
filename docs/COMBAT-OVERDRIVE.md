@@ -1,5 +1,5 @@
 # Combat Overdrive v0.0.17 — 17A faction spacecraft
-Status: 17A CI succeeded on commit 059062aa2440 ([build and artifact](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/actions/runs/48101375435)); 17B isolated candidate awaiting CI and manual review.
+Status: 17A CI succeeded on commit 059062aa2440 ([build and artifact](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/actions/runs/48101375435)); 17B corrected build 57c3cbece662 passed [CI](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/actions/runs/48103135912); 17C isolated candidate awaiting qualification.
 
 ## Scope
 Retain original four Corsair class model names and gameplay stats. Add plate layering, metallic ribs, cooling vents and emissive markings. Aegis receives four new independent hard-surface silhouettes: Sentinel scout, Halberd interceptor, Warden drone and Bulwark gunship. Cold ceramic armor, cobalt chevrons and blue-white exhaust distinguish Aegis from dark industrial Corsair. Civilian cargo pods gain cargo panel framing and service lights. All geometry is original procedural code, no external assets.
@@ -20,5 +20,12 @@ Nine templates, six material batches per template, maximum 16,000 triangles per 
 - Damage and shield loss, weapon collision, score, NPC credit rules, cooldowns, HP, upgrades and save schema unchanged. Shield/armor GPU geometry reused; a maximum of one active overlay per NPC, multiple primary player assembly overlays, no new per-hit meshes.
 - New pure rule tests and browser regression assert absorption, overflow, direction, rotation, persistence, repair, expiration, bounded hits, reduced motion/cockpit, NPC slot reuse and independent materials. CI captures actual staged damage gameplay, not a playtest. Manual artwork and performance qualification remain.
 
+## 17C spatial combat audio
+Sixteen deterministic synthesized sound signatures: pulse, missile, rail, siege, hostile, allied and elite fire, hostile projectile close pass, shield, hull, rock, metal, fighter explosion, capital explosion, pickup and boost. Missile/torpedo launch includes propulsion whoosh; NPCs currently fire bolts, not missiles.
+- Ship-relative listener pose before contact and after rebase; world-space events use stereo pan, attenuation and rear/distance filtering, local player impacts use real direction. This is directional stereo, not HRTF or physical Doppler.
+- Dual-layer engine with speed, boost and impairment filtering; shared compressor; 24 kHz original mono sample bank under 1 MiB; 16 event voices maximum, four reserved from incidental sounds; critical shield/hull can replace lower-priority voices. Pause cancels active sources and suspends context. Existing mute/user activation retained.
+- No external assets, network, permissions, save changes or combat rules changes. One near-pass cue per eligible hostile bolt life.
+- Sample bank, direction, rebase, admission and near-pass unit checks; gameplay sound-event routing; real offline stereo audio render; inherited browser and capture gates. Physical headphones, real device performance and human listening review remain pending.
+
 ## Remaining Combat Overdrive work
-17C spatial combat audio; 17D expanded explosions/debris; 17E qualification and documentation. P1 decals/stripes/numbering, cinematic camera and targeting; P2 photography. No public release or merge authorized.
+17D expanded explosions/debris; 17E qualification and documentation. P1 decals/stripes/numbering, cinematic camera and targeting; P2 photography. No public release or merge authorized.

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<variableMap project="StarSurf BrowserBoy Advance" milestone="17B" scope="combat-overdrive">
+<variableMap project="StarSurf BrowserBoy Advance" milestone="17C" scope="combat-overdrive">
   <variable name="FLEET_MODEL_COUNT" value="9" owner="packages/rendering/fleet-style.js" />
   <variable name="MAX_FLEET_BATCHES" value="6" owner="packages/rendering/fleet-style.js" />
   <variable name="MAX_FLEET_TRIANGLES" value="16000" owner="packages/rendering/fleet-style.js" />
@@ -14,4 +14,11 @@
   <variable name="MAX_HOSTILE_SHOTS" value="96" owner="packages/combat/rules.js" />
   <variable name="MAX_SPARKS" value="512" owner="packages/rendering/effects.js" />
   <variable name="MAX_VAPOR" value="384" owner="packages/rendering/trails.js" />
+  <variable name="SAMPLE_RATE" value="24000" unit="Hz" owner="packages/audio/sound-design.js" />
+  <variable name="MAX_VOICES" value="16" owner="packages/audio/sound-design.js" />
+  <variable name="RESERVED_VOICES" value="4" owner="packages/audio/sound-design.js" />
+  <variable name="AUDIO_RANGE" value="1250" owner="packages/audio/sound-design.js" />
+  <variable name="SOUND_SPECS" value="16 signatures" owner="packages/audio/sound-design.js" />
+  <variable name="EngineAudio.listener" value="position[3],orientation[4]" owner="packages/audio/engine.js" />
+  <variable name="bolt.flybyPlayed" value="boolean, reset on spawn" owner="packages/combat/arena.js" />
 </variableMap>

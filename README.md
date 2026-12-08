@@ -4,11 +4,11 @@
 
 A standalone, lighthearted 3D arcade space shooter built for browsers and browser extensions. Fly through seemingly endless space, blast asteroids, fight rival fleets, collect credits and build your hangar. No missions, accounts, lengthy introductions or complicated campaigns.
 
-**Current verified development preview: v0.0.17 — Combat Overdrive 17A.**
+**Current verified development preview: v0.0.17 — Combat Overdrive 17B.**
 
-17B directional damage is under automated qualification.
+17C spatial combat audio is under automated qualification.
 
-[Download Combat Overdrive 17A](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/actions/runs/48101375435/artifacts/16185949295) · [Verified source branch](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/tree/feat/combat-overdrive-17a) · [Build and test results](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/actions/runs/48101375435) · [Development pull request](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/pull/1)
+[Download Combat Overdrive 17B](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/actions/runs/48103135912/artifacts/16186569784) · [Verified source branch](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/tree/feat/combat-overdrive-17b) · [Build and test results](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/actions/runs/48103135912) · [Development pull request](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/pull/1)
 
 ![Actual Fleet Wars gameplay: Vanguard-X flying through a belt near a ringed planet and orbital station, with the flight HUD](docs/screenshots/flight-and-fire.jpg)
 
@@ -36,11 +36,15 @@ Buy ships, unlock heavy weapons and upgrade your systems with locally saved cred
 
 ## Combat Overdrive 17A — v0.0.17 verified in CI
 
-This development slice adds four unique Aegis hulls, higher-detail Corsair models and a reinforced civilian cargo hauler. Existing gameplay caps, hitboxes, HP, saves and input contracts are unchanged. See [engineering notes and qualification gates](docs/COMBAT-OVERDRIVE.md). [17A automated verification and package](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/actions/runs/48101375435) passed. [Download 17A](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/actions/runs/48101375435/artifacts/16185949295). 17B is the current isolated candidate; qualification pending.
+This development slice adds four unique Aegis hulls, higher-detail Corsair models and a reinforced civilian cargo hauler. Existing gameplay caps, hitboxes, HP, saves and input contracts are unchanged. See [engineering notes and qualification gates](docs/COMBAT-OVERDRIVE.md). [17A automated verification and package](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/actions/runs/48101375435) passed. [Download 17A](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/actions/runs/48101375435/artifacts/16185949295). 17B subsequently passed CI.
 
-## Combat Overdrive 17B — directional damage candidate
+## Combat Overdrive 17B — directional damage verified in CI
 
 Ship-local shield ripples, six-zone hull scarring and health-linked smoke/sparks use existing damage events and particle pools. Existing combat mechanics remain unchanged. See [engineering notes](docs/COMBAT-OVERDRIVE.md).
+
+## Combat Overdrive 17C — spatial combat audio candidate
+
+Sixteen procedural sound signatures, directional stereo combat cues, distance filtering, dual-layer engine and bounded prioritized voices. See [engineering notes](docs/COMBAT-OVERDRIVE.md) and the [milestone bank](docs/MILESTONE-BANK.md).
 
 ## Immersion — v0.0.16
 
@@ -107,7 +111,7 @@ Base statistics before upgrades. Owned ships can be selected for the next run wi
 
 ### Chrome / Edge extension
 
-1. Download the [verified Combat Overdrive 17A artifact](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/actions/runs/48101375435/artifacts/16185949295) (GitHub sign-in may be required).
+1. Download the [verified Combat Overdrive 17B artifact](https://github.com/RawPowered/StarSurf-BrowserBoy-Advanced/actions/runs/48103135912/artifacts/16186569784) (GitHub sign-in may be required).
 2. Extract the outer artifact ZIP, then extract `StarSurf-BrowserBoy-Advance-0.0.17-extension.zip` into a permanent folder.
 3. Open `chrome://extensions` or `edge://extensions`, enable Developer mode and choose **Load unpacked**.
 4. Select the extracted folder containing `manifest.json`. Open a new tab and select **Launch starship**.
@@ -167,8 +171,9 @@ The release remains a development preview on an unmerged branch, not a browser-s
 - **Completed in Ship Forge II (v0.0.15):** eight purchasable modular assemblies, live performance tradeoffs, six RGB paint channels, four finishes, custom exhaust effects and three presets per hull.
 - **Completed in Immersion (v0.0.16):** first-person cockpit with functional instruments, adaptive graphics, capital fleet clashes and multi-stage capital ship destruction.
 - **Combat Overdrive 17A (v0.0.17, CI passed):** [faction spacecraft art and visual regression contract](docs/COMBAT-OVERDRIVE.md). Nine locally authored hull models; no change to combat rules. Manual artistic and physical GPU approval remain outstanding.
-- **Combat Overdrive 17B (candidate):** directional shields, progressive damage visuals and bounded damage vapor/sparks.
-- **Next P0 passes:** spatial combat audio and advanced explosions/debris. Decals, cinematic camera, targeting and photography follow.
+- **Combat Overdrive 17B (CI passed):** directional shields, progressive damage visuals and bounded damage vapor/sparks.
+- **Combat Overdrive 17C (candidate):** directional stereo, procedural combat audio, bounded priority voices and engine acoustics.
+- **Next P0 pass:** advanced explosions/debris. Decals, cinematic camera, targeting and photography follow.
 
 ## Documentation
 

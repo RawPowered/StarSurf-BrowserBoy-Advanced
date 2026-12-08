@@ -1,4 +1,4 @@
-name: Combat Overdrive 17B checks
+name: Combat Overdrive 17C checks
 on:
   push:
     branches: [main, 'feat/**']
@@ -22,6 +22,8 @@ jobs:
       - run: npm run check
       - run: npm test
       - run: npm run build
+      - name: Verify offline stereo Web Audio graph
+        run: node tools/audio-smoke.mjs
       - name: Check browser WebGL smoke
         run: npm run smoke
       - name: Render deterministic gameplay preview
@@ -52,7 +54,7 @@ jobs:
           zip -q -r ../StarSurf-BrowserBoy-Advance-0.0.17-web.zip .
       - uses: actions/upload-artifact@v4
         with:
-          name: StarSurf-Combat-Overdrive-17B-0.0.17
+          name: StarSurf-Combat-Overdrive-17C-0.0.17
           path: |
             dist/*.zip
             dist/preview/gameplay.png
