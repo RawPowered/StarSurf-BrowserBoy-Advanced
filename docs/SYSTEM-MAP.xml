@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<systemMap project="StarSurf BrowserBoy Advance" milestone="17D" scope="combat-overdrive">
+<systemMap project="StarSurf BrowserBoy Advance" milestone="17E" scope="runtime-module-inventory">
   <system id="flight" path="packages/engine/game.js" />
   <system id="contact" path="packages/engine/flight-contact.js" />
   <system id="weapons" path="packages/combat/weapons.js" />
@@ -20,6 +20,34 @@
   <system id="wreckGeometry" path="packages/rendering/fighter-wreck-geometry.js" />
   <system id="fighterWrecks" path="packages/rendering/fighter-wrecks.js" />
   <system id="capitalWrecks" path="packages/rendering/capital-wrecks.js" />
+  <system id="core" path="packages/engine/core.js" />
+  <system id="contactRules" path="packages/engine/contact-rules.js" />
+  <system id="graphics" path="packages/engine/graphics-director.js" />
+  <system id="navigation" path="packages/engine/navigation.js" />
+  <system id="structureRules" path="packages/engine/structure-rules.js" />
+  <system id="immersionRules" path="packages/engine/immersion-rules.js" />
+  <system id="world" path="packages/rendering/world.js" />
+  <system id="mining" path="packages/rendering/mining.js" />
+  <system id="fracture" path="packages/rendering/fracture.js" />
+  <system id="rockRules" path="packages/combat/rock-rules.js" />
+  <system id="factions" path="packages/combat/factions.js" />
+  <system id="battleFlow" path="packages/combat/battle-flow.js" />
+  <system id="lighting" path="packages/rendering/lighting.js" />
+  <system id="surface" path="packages/rendering/surface-detail.js" />
+  <system id="cockpit" path="packages/rendering/cockpit.js" />
+  <system id="preview" path="packages/rendering/ship-preview.js" />
+  <system id="actions" path="packages/input/actions.js" />
+  <system id="mapping" path="packages/input/mapping.js" />
+  <system id="haptics" path="packages/input/haptics.js" />
+  <system id="ships" path="packages/progression/ships.js" />
+  <system id="components" path="packages/progression/components.js" />
+  <system id="workshop" path="packages/progression/workshop.js" />
+  <system id="qualification" path="packages/engine/qualification.js" />
+  <system id="build" path="tools/build.mjs" />
+  <system id="packager" path="tools/package_release.py" />
+  <system id="qualificationHarness" path="tools/qualification-smoke.mjs" />
+  <system id="manifest" path="apps/browser-extension/manifest.json" />
+  <system id="toolbar" path="apps/browser-extension/toolbar.js" />
   <system id="hud" path="apps/shared/main.js" />
   <system id="profile" path="packages/progression/profile.js" />
   <system id="workflow" path=".github/workflows/first-flight.yml" />
@@ -56,4 +84,32 @@
   <link from="capitalWrecks" to="particles" contract="styled capital plasma and positional audio" />
   <link from="destruction" to="destructionRules" contract="weapon-dependent tint, duration, extent and elongation" />
   <link from="workflow" to="fighterWrecks" contract="browser component identity, momentum, rebase, lifecycle, reward and capture gates" />
+  <link from="flight" to="core" contract="fixed simulation step, floating origin and seeded neighbors" />
+  <link from="flight" to="world" contract="resident region refresh and rendering quality" />
+  <link from="world" to="mining" contract="bounded asteroid descriptors and resident fracture state" />
+  <link from="mining" to="fracture" contract="shared geometry and fracture pools" />
+  <link from="mining" to="rockRules" contract="damage and bounded resource awards" />
+  <link from="arena" to="navigation" contract="obstacle avoidance and line clearance" />
+  <link from="contact" to="contactRules" contract="collision response and impact damage" />
+  <link from="arena" to="factions" contract="opposition, allied cap and escorts" />
+  <link from="arena" to="battleFlow" contract="encounter pacing" />
+  <link from="structures" to="structureRules" contract="module collision and reward rules" />
+  <link from="capitalWrecks" to="immersionRules" contract="bounded stages and lifespan" />
+  <link from="world" to="surface" contract="planet and mineral appearance" />
+  <link from="flight" to="lighting" contract="environment and glow textures" />
+  <link from="flight" to="graphics" contract="quality and adaptive pixel ratio" />
+  <link from="flight" to="cockpit" contract="view mode and instrument data" />
+  <link from="flight" to="actions" contract="keyboard/controller actions" />
+  <link from="actions" to="mapping" contract="normalized standard gamepad input" />
+  <link from="flight" to="haptics" contract="bounded feedback events" />
+  <link from="profile" to="ships" contract="owned hull and performance stats" />
+  <link from="profile" to="workshop" contract="validated local component and paint transactions" />
+  <link from="workshop" to="components" contract="assembly definitions and modifiers" />
+  <link from="hud" to="preview" contract="garage preview rendering" />
+  <link from="manifest" to="hud" contract="local new-tab entry" />
+  <link from="manifest" to="toolbar" contract="local service worker" />
+  <link from="qualificationHarness" to="qualification" contract="headless exact-commit runtime evidence" />
+  <link from="qualification" to="flight" contract="synthetic capacity, rebase, resource and lifecycle qualification" />
+  <link from="workflow" to="build" contract="shared web and extension build" />
+  <link from="workflow" to="packager" contract="require matching runtime evidence; reproducible ZIP and SHA-256 receipt" />
 </systemMap>

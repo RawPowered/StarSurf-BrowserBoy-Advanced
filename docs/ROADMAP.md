@@ -1,33 +1,22 @@
-# Roadmap
+# Roadmap — current development baseline
 
-Status: planning baseline. No game code or assets implemented.
+BrowserBoy Advance is a standalone arcade shooter, independent of the full StarSurf project. The feature branches are cumulative; the original main branch has not been promoted. See the [milestone bank](MILESTONE-BANK.md) for exact current evidence.
 
-| Version | Milestone | Exit gate |
-|---|---|---|
-| 0.0.1 | Foundation | Game bible, architecture, asset policy and backlog committed |
-| 0.0.2 | First Flight | One ship, controls, chase camera, space backdrop, web build and loadable extension |
-| 0.0.3 | First Contact | Primary/secondary weapons, asteroids, three enemy behaviors, neutral drifter, collisions and credits |
-| 0.0.4 | Endless Space | Seeded sector regeneration, floating origin, bounded memory, varied non-enterable planets |
-| 0.0.5 | Swarm | Capped encounter director and formations with readable threat cues |
-| 0.0.6 | Garage | Upgrade menu, economy, durable saves and personal best |
-| 0.0.7 | Visual Overdrive | Qualified materials, effects, audio and adaptive quality |
-| 0.0.8 | BrowserBoy | Polished launcher, tab lifecycle, controller menus, offline packaging |
-| 0.0.9 | Qualification | Performance, extended play, browser and licensing gates |
-| 1.0.0 | Advance | Owner-approved public release |
+| Milestone | Status and next gate |
+|---|---|
+| Foundation through First Flight | Implemented, historical development baseline |
+| Combat, regenerative space, fracture, garage, orbital structures and arsenal | Implemented and covered by cumulative CI |
+| Fleet Wars | Implemented, faction engagements and escorts |
+| 0.0.14 Ship Forge | Controls, haptics, wing/paint customization |
+| 0.0.15 Ship Forge II | Modular components, performance tradeoffs, presets |
+| 0.0.16 Immersion | CI verified: cockpit, adaptive graphics, capital wrecks |
+| 0.0.17 Combat Overdrive 17A | CI verified: faction spacecraft |
+| 17B | CI verified: directional shields and hull wear |
+| 17C | CI verified: spatial combat stereo audio |
+| 17D | CI verified: class-specific destruction, secondary plasma and wrecks |
+| 17E | Integrated release candidate: stress, evidence and packaging; CI pending |
+| P1 | Decals, racing stripes and numbering; cinematic external camera; targeting and enemy tracking |
+| P2 | Spacecraft photography |
+| 1.0.0 | Owner-approved public release, after hardware, offline MV3, extended soak, license and distribution review |
 
-## Immediate work package: First Flight
-- [ ] Verify Node/toolchain and current dependency compatibility; initialize TypeScript/Vite/Three.js with lockfile and CI.
-- [ ] Intake one visually suitable hero ship, asteroid assets, planet textures and audio under asset policy; optimize models offline.
-- [ ] Implement shared runtime, deterministic fixed timestep, camera and flight input abstraction.
-- [ ] Implement sky, stars, atmospheric planet scenery and basic engine trails.
-- [ ] Establish finite sector and resource pool interfaces early; no permanent growing arrays.
-- [ ] Bundle standalone web app and MV3 extension with local assets; load unpacked in Chrome/Edge.
-- [ ] Add local settings, basic launcher, pause and focus handling.
-- [ ] Add smoke tests and developer diagnostics; record actual FPS, memory and build size.
-- [ ] Deliver runnable build, install instructions, known issues and test evidence.
-
-## First Flight acceptance
-Player can launch and fly one ship through appealing 3D scenery, pitch/yaw/roll/boost using keyboard and tested controller, pause/resume without stuck inputs, and run offline from extension. No placeholder claims of completion. Combat and full regenerative traversal remain subsequent milestones; develop their interfaces now without scope creep.
-
-## First combat vertical slice
-Combine First Flight with three enemy types, one neutral NPC, destructible asteroids, laser/missile, credit drops, basic upgrade menu, three planetary appearances and bounded regeneration before broadening art or content. No missions or world surfaces.
+Do not merge, publish or submit to a store without explicit approval. Retain the last verified build for rollback. Maintain XML maps and milestone bank each pass. P1 is the next feature phase after P0 qualification; no new scope is implied by the integrated RC.

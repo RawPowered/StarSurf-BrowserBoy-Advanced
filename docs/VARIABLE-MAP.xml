@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<variableMap project="StarSurf BrowserBoy Advance" milestone="17D" scope="combat-overdrive">
+<variableMap project="StarSurf BrowserBoy Advance" milestone="17E" scope="runtime-contracts">
   <variable name="FLEET_MODEL_COUNT" value="9" owner="packages/rendering/fleet-style.js" />
   <variable name="MAX_FLEET_BATCHES" value="6" owner="packages/rendering/fleet-style.js" />
   <variable name="MAX_FLEET_TRIANGLES" value="16000" owner="packages/rendering/fleet-style.js" />
@@ -31,4 +31,28 @@
   <variable name="MAX_EXPLOSIONS" value="32" owner="packages/rendering/destruction.js" />
   <variable name="FRAGMENT_SLOTS" value="6" owner="packages/rendering/fracture.js" />
   <variable name="SHIP_FRAGMENT_VARIANTS" value="3" owner="packages/rendering/fracture.js" />
+  <variable name="CELL" value="6000" owner="packages/engine/core.js" />
+  <variable name="MAX_SECTORS" value="27" owner="packages/engine/core.js" />
+  <variable name="MAX_PLANETS" value="6" owner="packages/engine/core.js" />
+  <variable name="MAX_ROCKS" value="180" owner="packages/engine/core.js" />
+  <variable name="MAX_STATIONS" value="3" owner="packages/engine/core.js" />
+  <variable name="MAX_CAPITALS" value="2" owner="packages/engine/core.js" />
+  <variable name="FixedClock.step" value="1/60" unit="seconds" owner="packages/engine/core.js" />
+  <variable name="FixedClock.maxSteps" value="5" owner="packages/engine/core.js" />
+  <variable name="MAX_NEUTRALS" value="4" owner="packages/combat/rules.js" />
+  <variable name="MAX_PICKUPS" value="48" owner="packages/combat/rules.js" />
+  <variable name="MAX_ALLIES" value="6" owner="packages/combat/factions.js" />
+  <variable name="ESCORTS_PER_CAPITAL" value="2" owner="packages/combat/factions.js" />
+  <variable name="Weapons.pool.length" value="128" owner="packages/combat/weapons.js" />
+  <variable name="RockMining.capacity" value="253" owner="packages/rendering/mining.js" />
+  <variable name="WAKE_SAMPLES" value="96 per exhaust" owner="packages/rendering/trails.js" />
+  <variable name="CAPITAL_WRECK_LIFE" value="6.2" unit="seconds" owner="packages/engine/immersion-rules.js" />
+  <variable name="MAX_CAPITAL_SEQUENCES" value="2" owner="packages/engine/immersion-rules.js" />
+  <variable name="PROFILE_KEY" value="starsurf-profile-v1" owner="packages/progression/profile.js" />
+  <variable name="SESSION_LOCK" value="starsurf-first-flight" owner="packages/progression/profile.js" />
+  <variable name="MAX_CREDITS" value="1000000000" owner="packages/progression/profile.js" />
+  <variable name="MAX_LEVEL" value="5" owner="packages/progression/profile.js" />
+  <variable name="GRAPHICS_TIERS" value="low:.60 low:.75 standard:.80 standard:1 high:1.20" owner="packages/engine/graphics-director.js" />
+  <variable name="QUALIFICATION_ROUNDS" value="12" owner="packages/engine/qualification.js" />
+  <variable name="STEPS_PER_ROUND" value="60" owner="packages/engine/qualification.js" />
 </variableMap>
