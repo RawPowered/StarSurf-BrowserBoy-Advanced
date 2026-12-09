@@ -1,4 +1,4 @@
-name: Immersion checks
+name: Combat Overdrive 17E checks
 on:
   push:
     branches: [main, 'feat/**']
@@ -22,8 +22,12 @@ jobs:
       - run: npm run check
       - run: npm test
       - run: npm run build
+      - name: Verify offline stereo Web Audio graph
+        run: node tools/audio-smoke.mjs
       - name: Check browser WebGL smoke
         run: npm run smoke
+      - name: Integrated combat capacity, rebase and cleanup qualification
+        run: npm run qualify
       - name: Render deterministic gameplay preview
         run: npm run visual
       - name: Capture visual review evidence
@@ -38,19 +42,31 @@ jobs:
         run: python3 tools/check-frame.py dist/preview/scene.png
       - name: Verify full builder interaction and desktop layout
         run: node tools/capture-forge.mjs
-      - name: Package development builds
-        run: |
-          cd dist/extension
-          zip -q -r ../StarSurf-BrowserBoy-Advance-0.0.16-extension.zip .
-          cd ../web
-          zip -q -r ../StarSurf-BrowserBoy-Advance-0.0.16-web.zip .
+      - name: Render nine-hull faction gallery
+        run: STARSURF_FLEET_CAPTURE=1 npm run visual
+      - name: Render directional damage gameplay
+        run: STARSURF_DAMAGE_CAPTURE=1 npm run visual
+      - name: Verify damage scene pixels
+        run: python3 tools/check-frame.py dist/damage-preview/scene.png
+      - name: Render advanced destruction gameplay
+        run: STARSURF_DESTRUCTION_CAPTURE=1 npm run visual
+      - name: Verify destruction scene pixels
+        run: python3 tools/check-frame.py dist/destruction-preview/scene.png
+      - name: Package, compare and verify development builds
+        run: python3 tools/package_release.py --require-runtime
       - uses: actions/upload-artifact@v4
         with:
-          name: StarSurf-Immersion-0.0.16
+          name: StarSurf-Combat-Overdrive-17E-0.0.17
           path: |
             dist/*.zip
+            dist/SHA256SUMS.txt
+            dist/release-receipt.json
+            dist/qualification/runtime.json
             dist/preview/gameplay.png
             dist/preview/scene.png
             dist/forge-captures/*.jpg
+            dist/faction-preview/*.png
+            dist/damage-preview/*.png
+            dist/destruction-preview/*.png
           if-no-files-found: error
           retention-days: 14

@@ -1,11 +1,7 @@
-# Browser extension contract
+# Browser extension contract — current v0.0.17 implementation
 
-Proposed Chrome and Edge first, Firefox later only after compatibility evaluation. Standalone web uses same runtime.
+Chrome/Edge target, Manifest V3, new-tab entry index.html, toolbar.js background service worker, local scripts and assets, script-src 'self'; object-src 'self'. No declared permissions, host permissions, optional permissions, content scripts, tracking or backend. Standalone web and extension use the same shared runtime. Web Locks coordinates active gameplay and local profile transactions; settings and progression are local.
 
-Manifest V3, chrome_url_overrides.newtab = launcher.html, permissions initially storage only if required. Bundle all executable JS, workers, shaders and decoders locally; verify actual CSP behavior and store policy at release. No host permissions, history, location, clipboard, content scripts or tracking required. No backend.
+Use the CI ZIP artifact, extract the inner extension ZIP, enable Developer mode in chrome://extensions or edge://extensions, Load unpacked, select the folder containing manifest.json, and open a new tab. The extension intentionally replaces the new-tab page; disable it to revert. Reload the same installed folder when updating and back up your profile before downgrading.
 
-New tab opens lightweight launcher; Play/Resume is one action. Explicit user interaction activates game focus/audio; do not capture browser address bar or OS shortcuts. Offer toolbar launch/resume as alternate path, plus standalone web. Consider user opt-in for new-tab replacement at install/product design level; browser limitations apply.
-
-Pause and mute on hidden/blur, clear held input, do not simulate accumulated time. One active session across tabs with safe ownership transfer and versioned save commits. Other tabs show resume/takeover prompt without rendering a heavy game. On controller disconnect pause and offer keyboard fallback. On context loss restore or return safely to launcher.
-
-Build locally with reproducible scripts; load unpacked before store packaging. Validate offline, restart, multiple tabs, focus, input, accessibility, CSP, minimum permissions and package size. Store submission is a separate approval gate.
+The 17E packager verifies shared file parity, version/manifest, local import paths, archive membership/CRC and SHA-256 readback. These are packaging and static checks, not proof of actual MV3 installation. Owner must verify offline launch, toolbar, multi-tab ownership, browser focus/pause, actual controller, audio and save/restart on Chrome and Edge. See [qualification](QUALIFICATION.md). Store submission and public release require separate owner approval.
