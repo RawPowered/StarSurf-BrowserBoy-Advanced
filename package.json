@@ -12,7 +12,9 @@
     "test": "node --test",
     "check": "node tools/check.mjs",
     "smoke": "node tools/smoke.mjs",
-    "visual": "node tools/visual.mjs"
+    "visual": "node tools/visual.mjs",
+    "qualify": "node tools/qualification-smoke.mjs",
+    "package:preview": "python3 tools/package_release.py"
   },
   "dependencies": {
     "three": "0.180.0"

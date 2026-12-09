@@ -1,4 +1,4 @@
-name: Combat Overdrive 17D checks
+name: Combat Overdrive 17E checks
 on:
   push:
     branches: [main, 'feat/**']
@@ -26,6 +26,8 @@ jobs:
         run: node tools/audio-smoke.mjs
       - name: Check browser WebGL smoke
         run: npm run smoke
+      - name: Integrated combat capacity, rebase and cleanup qualification
+        run: npm run qualify
       - name: Render deterministic gameplay preview
         run: npm run visual
       - name: Capture visual review evidence
@@ -50,17 +52,16 @@ jobs:
         run: STARSURF_DESTRUCTION_CAPTURE=1 npm run visual
       - name: Verify destruction scene pixels
         run: python3 tools/check-frame.py dist/destruction-preview/scene.png
-      - name: Package development builds
-        run: |
-          cd dist/extension
-          zip -q -r ../StarSurf-BrowserBoy-Advance-0.0.17-extension.zip .
-          cd ../web
-          zip -q -r ../StarSurf-BrowserBoy-Advance-0.0.17-web.zip .
+      - name: Package, compare and verify development builds
+        run: python3 tools/package_release.py --require-runtime
       - uses: actions/upload-artifact@v4
         with:
-          name: StarSurf-Combat-Overdrive-17D-0.0.17
+          name: StarSurf-Combat-Overdrive-17E-0.0.17
           path: |
             dist/*.zip
+            dist/SHA256SUMS.txt
+            dist/release-receipt.json
+            dist/qualification/runtime.json
             dist/preview/gameplay.png
             dist/preview/scene.png
             dist/forge-captures/*.jpg
